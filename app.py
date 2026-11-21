@@ -524,3 +524,24 @@ with explanations_tab:
             "Longer bars show fields the model relied on more. "
             "Whiskers show how much the result varied across 30 shuffles."
         )
+
+st.markdown(
+    """
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap");
+      .project-footer {
+        border-top: 1px solid #dedede;
+        margin-top: 2rem;
+        padding: 1rem 0;
+        font-family: "JetBrains Mono", monospace;
+        font-size: .85rem;
+        text-align: center;
+        color: var(--text-color, #000);
+      }
+    </style>
+    <footer class="project-footer" aria-label="Project information">
+      Group 2: Two Steps Ahead · AI-Based Business Information Systems · University of Passau
+    </footer>
+    """,
+    unsafe_allow_html=True,
+)

@@ -148,7 +148,8 @@ departments = left.groupby(raw["Department"]).agg(
     employees="size", departed="sum", rate="mean"
 ).sort_values("employees")
 departments["stayed"] = departments["employees"] - departments["departed"]
-department_labels = departments.index.str.replace("Research & Development", "R&D")
+department_bar_height = 0.6
+department_labels = departments.index.map({"Research & Development": "R&D", "Sales": "Sales", "Human Resources": "HR"})
 role_overtime = (
     left.groupby([raw["JobRole"], overtime])
     .agg(departed="sum", employees="size", rate="mean")
@@ -162,10 +163,11 @@ with overview_tab:
     with counts_panel, st.container(border=True):
         st.subheader("Employees by department")
         fig, ax = plt.subplots(figsize=(5.2, 3), layout="constrained")
-        ax.barh(department_labels, departments["stayed"], color=GREY, label="Stayed")
+        ax.barh(department_labels, departments["stayed"], color=GREY, label="Stayed",
+                height=department_bar_height)
         ax.barh(
             department_labels, departments["departed"], left=departments["stayed"],
-            color=ORANGE, label="Left",
+            color=ORANGE, label="Left", height=department_bar_height,
         )
         for y, row in enumerate(departments.itertuples()):
             ax.annotate(
@@ -181,11 +183,25 @@ with overview_tab:
             label.set_color(TEXT_COLOR)
         st.pyplot(fig)
         plt.close(fig)
-        st.caption("R&D stands for Research & Development.")
+        st.caption("R&D = Research & Development. HR = Human Resources.")
 
     with rates_panel, st.container(border=True):
-        st.subheader("Departures by department")
-        show_departures(departments, department_labels, ORANGE, "Department")
+        st.subheader("Percentage who left by department")
+        fig, ax = plt.subplots(figsize=(5.2, 3), layout="constrained")
+        bars = ax.barh(department_labels, departments["rate"], color=ORANGE,
+                       height=department_bar_height)
+        ax.bar_label(
+            bars, labels=[f"{rate:.1%}" for rate in departments["rate"]],
+            padding=5, color=TEXT_COLOR, fontfamily=chart_font,
+        )
+        ax.set(xlabel="% of employees who left", xlim=(0, departments["rate"].max() * 1.25))
+        ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+        ax.spines[["top", "right"]].set_visible(False)
+        for label in [ax.xaxis.label, *ax.get_xticklabels(), *ax.get_yticklabels()]:
+            label.set_fontfamily(chart_font)
+            label.set_color(TEXT_COLOR)
+        st.pyplot(fig)
+        plt.close(fig)
         st.caption(
             "Sales had the highest percentage who left. "
             "R&D recorded the most departures and had the largest workforce."

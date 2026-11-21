@@ -404,42 +404,47 @@ with explanations_tab:
         cases = xai["cases"]
         st.markdown(
             """<style>
-            .st-key-lime_case [data-testid="stButtonGroup"] > div {
-                gap: .75rem;
-                flex-wrap: wrap;
-            }
-            .st-key-lime_case button {
+            .st-key-lime_case_buttons button {
                 border: 1px solid #FD8900;
                 border-radius: 8px;
                 min-height: 46px;
                 padding: .65rem 1rem;
-                margin: .15rem .45rem .15rem 0;
                 color: #000;
                 background: #fff;
+                white-space: normal;
             }
-            .st-key-lime_case button[aria-pressed="true"],
-            .st-key-lime_case button[data-testid="stBaseButton-segmented_controlActive"] {
+            .st-key-lime_case_buttons button[kind="primary"],
+            .st-key-lime_case_buttons button[data-testid="stBaseButton-primary"] {
                 background: #9B4300;
                 border-color: #9B4300;
                 color: #fff;
                 font-weight: 650;
             }
-            .st-key-lime_case button[aria-pressed="true"] p,
-            .st-key-lime_case button[data-testid="stBaseButton-segmented_controlActive"] p {
+            .st-key-lime_case_buttons button[kind="primary"] p,
+            .st-key-lime_case_buttons button[data-testid="stBaseButton-primary"] p {
                 color: #fff;
             }
             </style>""",
             unsafe_allow_html=True,
         )
-        first_case = next(iter(cases))
-        def keep_case_selected():
-            if st.session_state.lime_case is None:
-                st.session_state.lime_case = first_case
+        def select_case(name):
+            st.session_state.lime_case = name
 
-        title = st.segmented_control(
-            "Employee case", list(cases), default=first_case, key="lime_case",
-            on_change=keep_case_selected,
-        ) or first_case
+        title = st.session_state.get("lime_case")
+        if title not in cases:
+            title = next(iter(cases))
+
+        with st.container(key="lime_case_buttons"):
+            st.write("Employee case")
+            for column, name in zip(st.columns(len(cases)), cases):
+                column.button(
+                    name,
+                    key=f"lime-case-{name}",
+                    type="primary" if name == title else "secondary",
+                    on_click=select_case,
+                    args=(name,),
+                    use_container_width=True,
+                )
         case = cases[title]
         show_metric_cards(
             [

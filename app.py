@@ -1,3 +1,4 @@
+import json
 from math import ceil
 from pathlib import Path
 
@@ -37,19 +38,28 @@ cards = [
     ("Median time at company", f"{raw['YearsAtCompany'].median():g} years",
      "Middle value across all employees"),
 ]
-card_html = "".join(
-    f'<div class="workforce-item"><p>{label}</p><strong>{value}</strong>'
-    f'<span>{detail}</span>'
-    + (
-        f'<div class="workforce-track" aria-hidden="true">'
-        f'<i style="width:{fraction:.1%}"></i></div>'
-        if fraction is not None else ""
+def show_metric_cards(cards, fractions, section_label, diagrams=None):
+    if diagrams is None:
+        diagrams = [""] * len(cards)
+    card_html = "".join(
+        f'<div class="workforce-item"><p>{label}</p><strong>{value}</strong>'
+        f'<span>{detail}</span>'
+        + (
+            f'<div class="workforce-track" aria-hidden="true">'
+            f'<i style="width:{fraction:.1%}"></i></div>'
+            if fraction is not None else ""
+        )
+        + diagram
+        + "</div>"
+        for (label, value, detail), fraction, diagram in zip(cards, fractions, diagrams)
     )
-    + "</div>"
-    for (label, value, detail), fraction in zip(
-        cards, [None, left.mean(), overtime.mean(), None]
+    st.markdown(
+        f'<section class="workforce-metrics metrics-{len(cards)}" '
+        f'aria-label="{section_label}">{card_html}</section>',
+        unsafe_allow_html=True,
     )
-)
+
+
 with overview_tab:
     st.markdown(
         f"""
@@ -60,7 +70,7 @@ with overview_tab:
           .stApp [data-testid="stCaptionContainer"],
           .stApp [data-testid="stCaptionContainer"] *,
           .stApp [data-baseweb="tab"] {{
-            color: {TEXT_COLOR};
+            color: var(--text-color, inherit);
             opacity: 1;
           }}
           .stApp h1 {{ font-weight: 650; letter-spacing: -.035em; }}
@@ -72,6 +82,7 @@ with overview_tab:
             gap: .75rem;
             margin: .6rem 0 1.1rem;
           }}
+          .workforce-metrics.metrics-3 {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }}
           .workforce-item {{
             display: grid;
             align-content: start;
@@ -88,18 +99,33 @@ with overview_tab:
           .stApp [data-testid="stVerticalBlockBorderWrapper"] {{ border-radius: 20px; }}
           .workforce-item strong {{ font-size: 1.9rem; line-height: 1.15; font-weight: 650; font-variant-numeric: tabular-nums; }}
           .workforce-item span {{ font-size: .8rem; color: {TEXT_COLOR}; }}
+          .metric-matrix {{
+            display: grid;
+            grid-template-columns: repeat(2, 2.7rem);
+            gap: .25rem;
+            margin-top: .45rem;
+          }}
+          .metric-matrix span {{
+            background: #e5e3df;
+            text-align: center;
+            border-radius: .35rem;
+            padding: .2rem;
+            font-variant-numeric: tabular-nums;
+          }}
+          .metric-matrix .metric-counted {{ background: #ffe1bd; }}
+          .metric-matrix .metric-correct {{ background: {ORANGE}; font-weight: 700; }}
           @media (max-width: 900px) {{
-            .workforce-metrics {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+            .workforce-metrics, .workforce-metrics.metrics-3 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
           }}
           @media (max-width: 480px) {{
-            .workforce-metrics {{ grid-template-columns: 1fr; }}
+            .workforce-metrics, .workforce-metrics.metrics-3 {{ grid-template-columns: 1fr; }}
             .workforce-item p {{ min-height: 0; }}
           }}
         </style>
-        <section class="workforce-metrics" aria-label="Workforce metrics">{card_html}</section>
         """,
         unsafe_allow_html=True,
     )
+    show_metric_cards(cards, [None, left.mean(), overtime.mean(), None], "Workforce metrics")
 
 overtime_summary = left.groupby(overtime).agg(employees="size", departed="sum", rate="mean")
 tenure_summary = left.groupby(tenure_band, observed=True).agg(
@@ -116,7 +142,7 @@ chart_font = next(
 )
 
 
-def show_departures(summary, labels, colors, axis_label):
+def show_percent_who_left(summary, labels, colors, axis_label):
     fig, ax = plt.subplots(figsize=(5.2, 3), layout="constrained")
     bars = ax.bar(labels, summary["rate"], color=colors, width=0.62)
     annotations = ax.bar_label(
@@ -204,14 +230,14 @@ with overview_tab:
         plt.close(fig)
         st.caption(
             "Sales had the highest percentage who left. "
-            "R&D recorded the most departures and had the largest workforce."
+            "R&D had the most employees leave and had the largest workforce."
         )
 
 with analysis_tab:
     overtime_panel, tenure_panel = st.columns(2)
     with overtime_panel, st.container(border=True):
-        st.subheader("Departures by overtime status")
-        show_departures(
+        st.subheader("Employees who left by overtime status")
+        show_percent_who_left(
             overtime_summary, ["No overtime", "Worked overtime"],
             [GREY, ORANGE], "Overtime status",
         )
@@ -221,44 +247,153 @@ with analysis_tab:
             "The data shows an association. Reasons for leaving are unknown."
         )
     with tenure_panel, st.container(border=True):
-        st.subheader("Departures by company tenure")
-        show_departures(
+        st.subheader("Employees who left by company tenure")
+        show_percent_who_left(
             tenure_summary, tenure_summary.index, ORANGE, "Recorded years at company",
         )
-        st.caption("The 0–1 year group had the highest observed percentage of departures.")
+        st.caption("The 0–1 year group had the highest percentage of employees who left.")
 
     with st.container(border=True):
         st.subheader("Overtime within each job role")
-        comparison = pd.DataFrame(index=role_gap.sort_values(ascending=False).index)
-        comparison.index.name = "Job role"
-        for worked, label in [(False, "No overtime"), (True, "Worked overtime")]:
-            comparison[label] = [
-                f"{role_overtime['rate'].at[role, worked]:.1%} "
-                f"({role_overtime['departed'].at[role, worked]:,}/"
-                f"{role_overtime['employees'].at[role, worked]:,})"
-                for role in comparison.index
-            ]
-        st.dataframe(comparison)
-        st.caption("Compare the percentages within each row. Small groups can vary more.")
-
-with overview_tab:
-    st.caption(
-        "Percentages describe the supplied records. "
-        "An annual turnover rate would require a defined observation period."
-    )
+        roles = role_gap.sort_values(ascending=False).index
+        positions = range(len(roles))
+        fig, ax = plt.subplots(figsize=(9, 5.4), layout="constrained")
+        for worked, label, offset, color in [
+            (False, "No overtime", -0.18, GREY),
+            (True, "Worked overtime", 0.18, ORANGE),
+        ]:
+            rates = role_overtime["rate"].loc[roles, worked]
+            left_counts = role_overtime["departed"].loc[roles, worked]
+            counts = role_overtime["employees"].loc[roles, worked]
+            bars = ax.barh([y + offset for y in positions], rates, height=0.30,
+                           color=color, label=label)
+            ax.bar_label(
+                bars, labels=[f"{rate:.1%} ({n}/{total})"
+                              for rate, n, total in zip(rates, left_counts, counts)],
+                padding=5, color=TEXT_COLOR, fontfamily=chart_font, fontsize=9,
+            )
+        ax.set_yticks(positions, roles)
+        ax.invert_yaxis()
+        ax.set(xlabel="% of employees who left",
+               xlim=(0, min(1.2, role_overtime["rate"].max().max() + 0.16)))
+        ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.legend(loc="lower right", frameon=False)
+        ax.set_axisbelow(True)
+        ax.grid(axis="x", color="#e6e6e6")
+        for label in [ax.xaxis.label, *ax.get_xticklabels(), *ax.get_yticklabels()]:
+            label.set_fontfamily(chart_font)
+            label.set_color(TEXT_COLOR)
+        st.pyplot(fig)
+        plt.close(fig)
+        st.caption("Each label shows the percentage who left and the count behind it (left / total).")
 
 with performance_tab:
     st.subheader("Model performance on the test set")
-    st.info(
-        "Evaluation results are pending. This section will show correctly flagged departures, "
-        "missed departures, false alerts, and correctly predicted stays."
-    )
+    metrics_path = Path(__file__).with_name("model_metrics.json")
+    if not metrics_path.is_file():
+        st.info("Run the evaluation export in the ML notebook to view the results here.")
+    else:
+        metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+        tn = metrics["true_negative"]
+        fp = metrics["false_positive"]
+        fn = metrics["false_negative"]
+        tp = metrics["true_positive"]
+        total = tn + fp + fn + tp
+        st.caption(
+            f"{metrics['model']} · {metrics['evaluation']} · "
+            f"Decision threshold {metrics['threshold']:.2f}"
+        )
+        accuracy = (tn + tp) / total
+        precision = tp / (tp + fp) if tp + fp else None
+        recall = tp / (tp + fn) if tp + fn else None
+        counts = (tn, fp, fn, tp)
+        diagrams = []
+        for included, correct in [
+            ((0, 1, 2, 3), (0, 3)),
+            ((1, 3), (3,)),
+            ((2, 3), (3,)),
+        ]:
+            tiles = []
+            for index, count in enumerate(counts):
+                style = "metric-correct" if index in correct else (
+                    "metric-counted" if index in included else ""
+                )
+                tiles.append(f'<span class="{style}">{count:,}</span>')
+            diagrams.append(
+                '<div class="metric-matrix" aria-hidden="true">' + "".join(tiles) + "</div>"
+            )
+        show_metric_cards(
+            [
+                ("Accuracy", f"{accuracy:.1%}", f"{tn + tp} of {total} predictions were correct."),
+                ("Precision", f"{precision:.1%}" if precision is not None else "Unavailable",
+                 f"{tp} of {tp + fp} flagged employees actually left."),
+                ("Recall", f"{recall:.1%}" if recall is not None else "Unavailable",
+                 f"The model flagged {tp} of the {tp + fn} employees who left."),
+            ],
+            [None, None, None],
+            "Model performance metrics",
+            diagrams,
+        )
+
+        st.caption("In the mini matrices, orange marks the correct predictions counted in the metric. Orange and light orange together show the group being measured.")
+
+        st.markdown("#### Confusion matrix")
+        st.markdown(
+            f"""
+            <style>
+              .stApp table.confusion-matrix {{
+                width: 100%;
+                max-width: 35rem;
+                table-layout: fixed;
+                border-collapse: separate;
+                border-spacing: .4rem;
+                margin: 0 0 .7rem;
+                font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+              }}
+              .stApp .confusion-matrix th,
+              .stApp .confusion-matrix td {{
+                text-align: center;
+                vertical-align: middle;
+                padding: .6rem .35rem;
+                border: 0;
+                overflow-wrap: anywhere;
+              }}
+              .stApp .confusion-matrix th {{ font-size: .85rem; }}
+              .stApp .confusion-matrix td {{
+                background: #f5f5f4;
+                color: #000;
+                border: 1px solid #eeedeb;
+                border-radius: 12px;
+              }}
+              .stApp .confusion-matrix td.matrix-error {{
+                background: #fff0df;
+                border-color: #f3c896;
+              }}
+              .confusion-matrix strong {{
+                display: block;
+                font-size: clamp(1.6rem, 4vw, 2.2rem);
+                line-height: 1.15;
+                font-variant-numeric: tabular-nums;
+              }}
+              .confusion-matrix span {{ font-size: .8rem; }}
+            </style>
+            <table class="confusion-matrix" aria-label="Confusion matrix">
+            <thead><tr><th scope="col">Actual outcome</th><th scope="col">Predicted stayed</th><th scope="col">Predicted left</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Actually stayed</th><td><strong>{tn:,}</strong><span>Correctly predicted stays</span></td><td class="matrix-error"><strong>{fp:,}</strong><span>False alerts</span></td></tr>
+            <tr><th scope="row">Actually left</th><td class="matrix-error"><strong>{fn:,}</strong><span>Missed cases</span></td><td><strong>{tp:,}</strong><span>Correctly flagged</span></td></tr>
+            </tbody></table>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.caption("These results are from synthetic data and do not support individual HR decisions.")
 
 with explanations_tab:
     st.subheader("Individual predictions with LIME")
     st.selectbox(
         "Employee case",
-        ["Clear departure prediction", "Clear stay prediction", "Near the decision threshold"],
+        ["Clear prediction of leaving", "Clear prediction of staying", "Near the decision threshold"],
         help="The three example cases will be available after the model is evaluated.",
     )
     st.info("The actual outcome, model prediction, and LIME explanation are pending.")

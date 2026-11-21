@@ -1,0 +1,10 @@
+{
+  "model": "Logistic Regression",
+  "threshold": 0.5,
+  "evaluation": "Preliminary test results",
+  "true_negative": 191,
+  "false_positive": 56,
+  "false_negative": 17,
+  "true_positive": 30,
+  "average_precision": 0.5612212444049638
+}

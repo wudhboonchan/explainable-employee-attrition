@@ -1,0 +1,181 @@
+{
+  "threshold": 0.5,
+  "cases": {
+    "Clear prediction of leaving": {
+      "actual": "Left",
+      "prediction": "Left",
+      "left_score": 0.991705152267354,
+      "image": "lime-clear-leaving.png",
+      "interpretation": "Overtime, the Sales Representative role and six or fewer years of work experience pushed the local explanation toward Left. The employee did leave.",
+      "weights": [
+        {
+          "Condition": "OverTime=Yes",
+          "LIME weight": 0.24279877600595254
+        },
+        {
+          "Condition": "JobRole=Sales Representative",
+          "LIME weight": 0.16115605080261838
+        },
+        {
+          "Condition": "TotalWorkingYears <= 6.00",
+          "LIME weight": 0.138882780763735
+        },
+        {
+          "Condition": "JobLevel=1",
+          "LIME weight": -0.13238641537901222
+        },
+        {
+          "Condition": "BusinessTravel=Travel_Frequently",
+          "LIME weight": 0.12204118506232316
+        },
+        {
+          "Condition": "EnvironmentSatisfaction=1",
+          "LIME weight": 0.11680986411334116
+        },
+        {
+          "Condition": "NumCompaniesWorked <= 1.00",
+          "LIME weight": -0.10198767220077065
+        },
+        {
+          "Condition": "YearsWithCurrManager <= 2.00",
+          "LIME weight": 0.09700152997219452
+        }
+      ]
+    },
+    "Clear prediction of staying": {
+      "actual": "Stayed",
+      "prediction": "Stayed",
+      "left_score": 0.0028229058184580003,
+      "image": "lime-clear-staying.png",
+      "interpretation": "No overtime, no business travel and very high job satisfaction pushed the local explanation toward Stayed. The employee stayed.",
+      "weights": [
+        {
+          "Condition": "OverTime=No",
+          "LIME weight": -0.24201916601217677
+        },
+        {
+          "Condition": "BusinessTravel=Non-Travel",
+          "LIME weight": -0.1594577825978912
+        },
+        {
+          "Condition": "JobSatisfaction=4",
+          "LIME weight": -0.0984116936891813
+        },
+        {
+          "Condition": "Department=Research & Development",
+          "LIME weight": -0.09236651897152691
+        },
+        {
+          "Condition": "DistanceFromHome <= 2.00",
+          "LIME weight": -0.084361836392796
+        },
+        {
+          "Condition": "MaritalStatus=Divorced",
+          "LIME weight": -0.07553645160816239
+        },
+        {
+          "Condition": "JobRole=Manufacturing Director",
+          "LIME weight": -0.060368665424329296
+        },
+        {
+          "Condition": "EnvironmentSatisfaction=2",
+          "LIME weight": 0.05589305191757584
+        }
+      ]
+    },
+    "Near the decision threshold": {
+      "actual": "Stayed",
+      "prediction": "Left",
+      "left_score": 0.5041271680510371,
+      "image": "lime-near-threshold.png",
+      "interpretation": "No overtime pushed toward Stayed. The Laboratory Technician role and six or fewer years of work experience pushed toward Left. The employee stayed, so this was a false alert.",
+      "weights": [
+        {
+          "Condition": "OverTime=No",
+          "LIME weight": -0.2460166910235605
+        },
+        {
+          "Condition": "JobRole=Laboratory Technician",
+          "LIME weight": 0.20165780759312388
+        },
+        {
+          "Condition": "TotalWorkingYears <= 6.00",
+          "LIME weight": 0.13820320356710672
+        },
+        {
+          "Condition": "YearsWithCurrManager <= 2.00",
+          "LIME weight": 0.09896252475596688
+        },
+        {
+          "Condition": "Department=Research & Development",
+          "LIME weight": -0.09351641571301383
+        },
+        {
+          "Condition": "RelationshipSatisfaction=1",
+          "LIME weight": 0.07099334452304844
+        },
+        {
+          "Condition": "JobInvolvement=4",
+          "LIME weight": -0.06955547739836253
+        },
+        {
+          "Condition": "WorkLifeBalance=4",
+          "LIME weight": -0.06440825658480308
+        }
+      ]
+    }
+  },
+  "test_average_precision": 0.5612212444049638,
+  "top_features": [
+    {
+      "Field": "OverTime",
+      "Mean drop in average precision": 0.23140706720640639,
+      "Standard deviation": 0.02758389351126534
+    },
+    {
+      "Field": "JobSatisfaction",
+      "Mean drop in average precision": 0.06981229633858724,
+      "Standard deviation": 0.020935923892842476
+    },
+    {
+      "Field": "TotalWorkingYears",
+      "Mean drop in average precision": 0.06681101251232499,
+      "Standard deviation": 0.027939389135568163
+    },
+    {
+      "Field": "NumCompaniesWorked",
+      "Mean drop in average precision": 0.058355643902546016,
+      "Standard deviation": 0.016465193883695484
+    },
+    {
+      "Field": "YearsSinceLastPromotion",
+      "Mean drop in average precision": 0.05129694337216697,
+      "Standard deviation": 0.02587162503825146
+    },
+    {
+      "Field": "JobRole",
+      "Mean drop in average precision": 0.04155014776843742,
+      "Standard deviation": 0.02614950677549541
+    },
+    {
+      "Field": "EnvironmentSatisfaction",
+      "Mean drop in average precision": 0.03916338307929048,
+      "Standard deviation": 0.02458927918616376
+    },
+    {
+      "Field": "JobLevel",
+      "Mean drop in average precision": 0.03359473156043932,
+      "Standard deviation": 0.028448357226420355
+    },
+    {
+      "Field": "JobInvolvement",
+      "Mean drop in average precision": 0.02864403411499652,
+      "Standard deviation": 0.013834516335554896
+    },
+    {
+      "Field": "MonthlyIncome",
+      "Mean drop in average precision": 0.02597519537954157,
+      "Standard deviation": 0.0098008808710303
+    }
+  ]
+}

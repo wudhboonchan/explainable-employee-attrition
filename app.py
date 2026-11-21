@@ -1,3 +1,4 @@
+from io import BytesIO
 import json
 from math import ceil
 from pathlib import Path
@@ -5,6 +6,9 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
+
+from lime_display import style_lime_html
 from matplotlib.font_manager import get_font_names
 from matplotlib.ticker import PercentFormatter
 
@@ -60,71 +64,72 @@ def show_metric_cards(cards, fractions, section_label, diagrams=None):
     )
 
 
+st.markdown(
+    f"""
+    <style>
+      .stApp, .stApp h1, .stApp h3, .stApp p, .workforce-item {{
+        font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+      }}
+      .stApp [data-testid="stCaptionContainer"],
+      .stApp [data-testid="stCaptionContainer"] *,
+      .stApp [data-baseweb="tab"] {{
+        color: var(--text-color, inherit);
+        opacity: 1;
+      }}
+      .stApp h1 {{ font-weight: 650; letter-spacing: -.035em; }}
+      .stMainBlockContainer {{ max-width: 90rem; }}
+      .stApp h3 {{ font-weight: 600; letter-spacing: -.015em; }}
+      .workforce-metrics {{
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .75rem;
+        margin: .6rem 0 1.1rem;
+      }}
+      .workforce-metrics.metrics-3 {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }}
+      .workforce-item {{
+        display: grid;
+        align-content: start;
+        gap: .35rem;
+        padding: 1.05rem 1.15rem;
+        background: #f5f5f4;
+        border: 1px solid #eeedeb;
+        border-radius: 20px;
+        color: {TEXT_COLOR};
+      }}
+      .workforce-item p {{ margin: 0; font-size: .88rem; font-weight: 550; min-height: 2.6em; }}
+      .workforce-track {{ height: 5px; margin-top: .4rem; border-radius: 4px; background: #e5e3df; overflow: hidden; }}
+      .workforce-track i {{ display: block; height: 100%; border-radius: inherit; background: {ORANGE}; }}
+      .stApp [data-testid="stVerticalBlockBorderWrapper"] {{ border-radius: 20px; }}
+      .workforce-item strong {{ font-size: 1.9rem; line-height: 1.15; font-weight: 650; font-variant-numeric: tabular-nums; }}
+      .workforce-item span {{ font-size: .8rem; color: {TEXT_COLOR}; }}
+      .metric-matrix {{
+        display: grid;
+        grid-template-columns: repeat(2, 2.7rem);
+        gap: .25rem;
+        margin-top: .45rem;
+      }}
+      .metric-matrix span {{
+        background: #e5e3df;
+        text-align: center;
+        border-radius: .35rem;
+        padding: .2rem;
+        font-variant-numeric: tabular-nums;
+      }}
+      .metric-matrix .metric-counted {{ background: #ffe1bd; }}
+      .metric-matrix .metric-correct {{ background: {ORANGE}; font-weight: 700; }}
+      @media (max-width: 900px) {{
+        .workforce-metrics, .workforce-metrics.metrics-3 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+      }}
+      @media (max-width: 480px) {{
+        .workforce-metrics, .workforce-metrics.metrics-3 {{ grid-template-columns: 1fr; }}
+        .workforce-item p {{ min-height: 0; }}
+      }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 with overview_tab:
-    st.markdown(
-        f"""
-        <style>
-          .stApp, .stApp h1, .stApp h3, .stApp p, .workforce-item {{
-            font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
-          }}
-          .stApp [data-testid="stCaptionContainer"],
-          .stApp [data-testid="stCaptionContainer"] *,
-          .stApp [data-baseweb="tab"] {{
-            color: var(--text-color, inherit);
-            opacity: 1;
-          }}
-          .stApp h1 {{ font-weight: 650; letter-spacing: -.035em; }}
-          .stMainBlockContainer {{ max-width: 90rem; }}
-          .stApp h3 {{ font-weight: 600; letter-spacing: -.015em; }}
-          .workforce-metrics {{
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: .75rem;
-            margin: .6rem 0 1.1rem;
-          }}
-          .workforce-metrics.metrics-3 {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }}
-          .workforce-item {{
-            display: grid;
-            align-content: start;
-            gap: .35rem;
-            padding: 1.05rem 1.15rem;
-            background: #f5f5f4;
-            border: 1px solid #eeedeb;
-            border-radius: 20px;
-            color: {TEXT_COLOR};
-          }}
-          .workforce-item p {{ margin: 0; font-size: .88rem; font-weight: 550; min-height: 2.6em; }}
-          .workforce-track {{ height: 5px; margin-top: .4rem; border-radius: 4px; background: #e5e3df; overflow: hidden; }}
-          .workforce-track i {{ display: block; height: 100%; border-radius: inherit; background: {ORANGE}; }}
-          .stApp [data-testid="stVerticalBlockBorderWrapper"] {{ border-radius: 20px; }}
-          .workforce-item strong {{ font-size: 1.9rem; line-height: 1.15; font-weight: 650; font-variant-numeric: tabular-nums; }}
-          .workforce-item span {{ font-size: .8rem; color: {TEXT_COLOR}; }}
-          .metric-matrix {{
-            display: grid;
-            grid-template-columns: repeat(2, 2.7rem);
-            gap: .25rem;
-            margin-top: .45rem;
-          }}
-          .metric-matrix span {{
-            background: #e5e3df;
-            text-align: center;
-            border-radius: .35rem;
-            padding: .2rem;
-            font-variant-numeric: tabular-nums;
-          }}
-          .metric-matrix .metric-counted {{ background: #ffe1bd; }}
-          .metric-matrix .metric-correct {{ background: {ORANGE}; font-weight: 700; }}
-          @media (max-width: 900px) {{
-            .workforce-metrics, .workforce-metrics.metrics-3 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
-          }}
-          @media (max-width: 480px) {{
-            .workforce-metrics, .workforce-metrics.metrics-3 {{ grid-template-columns: 1fr; }}
-            .workforce-item p {{ min-height: 0; }}
-          }}
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
     show_metric_cards(cards, [None, left.mean(), overtime.mean(), None], "Workforce metrics")
 
 overtime_summary = left.groupby(overtime).agg(employees="size", departed="sum", rate="mean")
@@ -391,12 +396,126 @@ with performance_tab:
 
 with explanations_tab:
     st.subheader("Individual predictions with LIME")
-    st.selectbox(
-        "Employee case",
-        ["Clear prediction of leaving", "Clear prediction of staying", "Near the decision threshold"],
-        help="The three example cases will be available after the model is evaluated.",
-    )
-    st.info("The actual outcome, model prediction, and LIME explanation are pending.")
+    results_path = Path(__file__).with_name("xai_results.json")
+    if not results_path.is_file():
+        st.info("Run the export cell in the XAI notebook to view the explanations here.")
+    else:
+        xai = json.loads(results_path.read_text(encoding="utf-8"))
+        cases = xai["cases"]
+        st.markdown(
+            """<style>
+            .st-key-lime_case [data-testid="stButtonGroup"] > div {
+                gap: .75rem;
+                flex-wrap: wrap;
+            }
+            .st-key-lime_case button {
+                border: 1px solid #FD8900;
+                border-radius: 8px;
+                min-height: 46px;
+                padding: .65rem 1rem;
+                margin: .15rem .45rem .15rem 0;
+                color: #000;
+                background: #fff;
+            }
+            .st-key-lime_case button[aria-pressed="true"],
+            .st-key-lime_case button[data-testid="stBaseButton-segmented_controlActive"] {
+                background: #9B4300;
+                border-color: #9B4300;
+                color: #fff;
+                font-weight: 650;
+            }
+            .st-key-lime_case button[aria-pressed="true"] p,
+            .st-key-lime_case button[data-testid="stBaseButton-segmented_controlActive"] p {
+                color: #fff;
+            }
+            </style>""",
+            unsafe_allow_html=True,
+        )
+        first_case = next(iter(cases))
+        def keep_case_selected():
+            if st.session_state.lime_case is None:
+                st.session_state.lime_case = first_case
 
-    st.subheader("Global feature importance")
-    st.info("Permutation feature importance results from the test set are pending.")
+        title = st.segmented_control(
+            "Employee case", list(cases), default=first_case, key="lime_case",
+            on_change=keep_case_selected,
+        ) or first_case
+        case = cases[title]
+        show_metric_cards(
+            [
+                ("Actual outcome", case["actual"], "Recorded in the test set"),
+                ("Model prediction", case["prediction"],
+                 f"Decision threshold {xai['threshold']:.2%}"),
+                ("Model score for Left", f"{case['left_score']:.2%}",
+                 "Score used to make the prediction"),
+            ],
+            [None, None, None],
+            "Selected employee case",
+        )
+        html_path = (results_path.parent / "slide-assets" / case["image"]).with_suffix(".html")
+        if html_path.is_file():
+            html = html_path.read_text(encoding="utf-8")
+            max_weight = max(
+                abs(row["LIME weight"])
+                for example in cases.values()
+                for row in example["weights"]
+            )
+            html = style_lime_html(html, max_weight)
+            # Streamlit renders inactive tabs too. Start LIME's JavaScript only when visible.
+            chart_document = json.dumps(html).replace("<", r"\u003c")
+            components.html(
+                f"""<style>body {{ margin: 0; }} iframe {{ width: 100%; height: 445px; border: 0; }}</style>
+                <iframe id="lime-chart" title="LIME explanation"></iframe>
+                <script>
+                    const chart = document.getElementById("lime-chart");
+                    const observer = new IntersectionObserver(([entry]) => {{
+                        if (entry.isIntersecting) {{
+                            chart.srcdoc = {chart_document};
+                            observer.disconnect();
+                        }}
+                    }});
+                    observer.observe(chart);
+                </script>""",
+                height=445,
+            )
+        else:
+            st.info("The LIME explanation is unavailable for this case.")
+        st.write(case["interpretation"])
+        with st.expander("View exact LIME weights"):
+            st.dataframe(
+                pd.DataFrame(case["weights"]),
+                width=620,
+                use_container_width=False,
+                hide_index=True,
+                column_config={
+                    "Condition": st.column_config.TextColumn("Feature condition", width="large"),
+                    "LIME weight": st.column_config.NumberColumn("LIME weight", format="%+.4f"),
+                },
+            )
+            st.caption("Positive weights support Left. Negative weights support Stayed.")
+
+        st.subheader("Global feature importance")
+        st.caption(
+            "Permutation feature importance on the test set. "
+            f"Average Precision before shuffling: {xai['test_average_precision']:.3f}."
+        )
+        top = pd.DataFrame(xai["top_features"]).iloc[::-1]
+        fig, ax = plt.subplots(figsize=(7, 4), layout="constrained")
+        ax.barh(
+            top["Field"], top["Mean drop in average precision"],
+            xerr=top["Standard deviation"], color=ORANGE, ecolor=TEXT_COLOR, capsize=3,
+        )
+        ax.axvline(0, color=TEXT_COLOR, linewidth=1)
+        ax.set_xlabel("Average Precision lost after shuffling the field")
+        ax.spines[["top", "right"]].set_visible(False)
+        for label in [ax.xaxis.label, *ax.get_xticklabels(), *ax.get_yticklabels()]:
+            label.set_fontfamily(chart_font)
+            label.set_color(TEXT_COLOR)
+        with BytesIO() as chart:
+            fig.savefig(chart, format="png", dpi=160, facecolor="white")
+            st.image(chart.getvalue(), width=640)
+        plt.close(fig)
+        st.caption(
+            "Longer bars show fields the model relied on more. "
+            "Whiskers show how much the result varied across 30 shuffles."
+        )

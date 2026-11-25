@@ -6,7 +6,7 @@ This University of Passau AIBIS Exercise 2 project explores employee attrition i
 
 Open the [EDA notebook](Employee_Attrition_EDA.ipynb) on GitHub to read the saved tables, charts, and findings. The notebook describes the workforce, documents data quality and preparation decisions, and compares the percentage of employees who left by department, job role, overtime, business travel, and company tenure.
 
-The [ML notebook](Employee_Attrition_ML.ipynb) compares classifiers and evaluates Logistic Regression. Its final cell exports `model_metrics.json` for the dashboard. The dashboard displays workforce findings and preliminary model performance. The [XAI notebook](Employee_Attrition_XAI.ipynb) uses the fitted model exported by the ML notebook to explain three test-set predictions with LIME and compare global feature importance. The dashboard's Model Explanations tab reads `xai_results.json` and the LIME images in `slide-assets`.
+The [ML notebook](Employee_Attrition_ML.ipynb) compares classifiers and evaluates Logistic Regression. Its final cell exports `model_metrics.json` for the dashboard. The dashboard displays workforce findings and preliminary model performance. The [XAI notebook](Employee_Attrition_XAI.ipynb) uses the fitted model exported by the ML notebook to explain three test-set predictions with LIME and compare global feature importance. It also checks the LIME explanations for stability across random seeds, compares them with the model's coefficients, and uses SP-LIME as a LIME-based global cross-check against permutation feature importance. The dashboard's Model Explanations tab reads `xai_results.json` and the LIME images in `slide-assets`.
 
 ## Run the dashboard
 
@@ -22,10 +22,10 @@ Open the local URL shown in the terminal. Press Ctrl+C in that terminal to stop 
 ## Run the notebook locally
 
 1. Clone the repository and open its root folder in Jupyter or VS Code.
-2. Use a Python 3 environment with pandas, Matplotlib, SciPy, scikit-learn, XGBoost, LIME, and a Jupyter kernel. Install them if needed.
+2. Use a Python 3 environment and install the notebook packages. `requirements-notebooks.txt` pins scikit-learn 1.7.2 because the XAI notebook only loads `xai_model.joblib` with the version that exported it. `requirements.txt` stays limited to the dashboard, which Streamlit Community Cloud installs.
 
    ```bash
-   python -m pip install pandas matplotlib scipy scikit-learn xgboost lime ipykernel
+   python -m pip install -r requirements-notebooks.txt
    ```
 
 3. Keep the [dataset CSV](WA_Fn-UseC_-HR-Employee-Attrition.csv) beside the notebook. Select your Python kernel and run all cells from top to bottom.

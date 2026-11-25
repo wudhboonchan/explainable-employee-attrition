@@ -498,6 +498,31 @@ with explanations_tab:
                 },
             )
             st.caption("Positive weights support Left. Negative weights support Stayed.")
+        reliability = case.get("reliability")
+        if reliability:
+            with st.expander("How reliable is this explanation?"):
+                runs = reliability["runs"]
+                same_top3 = reliability["runs_with_same_top3"]
+                stability = (
+                    f"The three strongest conditions appeared in all {runs} repeated LIME runs "
+                    "with different random seeds."
+                    if reliability["top3_in_every_run"]
+                    else f"Some of the three strongest conditions dropped out in repeated runs "
+                    f"with different random seeds ({runs} runs)."
+                )
+                order = f"Exactly the same top three came back in {same_top3} of {runs} runs."
+                if same_top3 < runs:
+                    order += " Conditions with nearly equal weights can swap places."
+                st.markdown(
+                    f"- **Stability:** {stability} {order}\n"
+                    f"- **Direction:** {reliability['same_direction_as_model']} of "
+                    f"{reliability['conditions_shown']} conditions point in the same direction as "
+                    "the Logistic Regression's own coefficients.\n"
+                    f"- **Local fit:** {reliability['local_fit']:.2f} (between "
+                    f"{reliability['local_fit_min']:.2f} and {reliability['local_fit_max']:.2f} "
+                    "across repeated runs). Read the directions and the group of conditions "
+                    "rather than the exact sizes."
+                )
 
         st.subheader("Global feature importance")
         st.caption(
@@ -524,6 +549,71 @@ with explanations_tab:
             "Longer bars show fields the model relied on more. "
             "Whiskers show how much the result varied across 30 shuffles."
         )
+
+        sp_lime = xai.get("sp_lime")
+        if sp_lime:
+            st.subheader("Cross-check with SP-LIME")
+            st.caption(
+                f"LIME explanations for all {sp_lime['employees_explained']} test employees, "
+                "added up per field (square root of the summed absolute weights)."
+            )
+            lime_top = pd.DataFrame(sp_lime["top_features"])
+            pfi_leader = xai["top_features"][0]["Field"]
+            fig, ax = plt.subplots(figsize=(7, 4), layout="constrained")
+            ordered = lime_top.iloc[::-1]
+            ax.barh(
+                ordered["Field"], ordered["Aggregated LIME importance"],
+                color=[ORANGE if field == pfi_leader else GREY for field in ordered["Field"]],
+            )
+            ax.set_xlabel("Aggregated LIME importance")
+            ax.spines[["top", "right"]].set_visible(False)
+            for label in [ax.xaxis.label, *ax.get_xticklabels(), *ax.get_yticklabels()]:
+                label.set_fontfamily(chart_font)
+                label.set_color(TEXT_COLOR)
+            with BytesIO() as chart:
+                fig.savefig(chart, format="png", dpi=160, facecolor="white")
+                st.image(chart.getvalue(), width=640)
+            plt.close(fig)
+
+            agreement = (
+                f"Both methods rank **{pfi_leader}** first. "
+                if lime_top.iloc[0]["Field"] == pfi_leader
+                else f"Aggregated LIME ranks **{lime_top.iloc[0]['Field']}** first, while "
+                f"permutation importance ranks **{pfi_leader}** first. "
+            )
+            st.write(
+                agreement
+                + f"Across all fields, the two rankings have a rank correlation of "
+                f"{sp_lime['rank_correlation_with_pfi']:.2f} (1.00 would be identical). "
+                "Aggregated LIME shows how strongly a field moves the score for generated "
+                "neighbours. Permutation importance shows how much the ranking of real test "
+                "employees worsens without the field."
+            )
+            with st.expander("Compare the rankings"):
+                st.dataframe(
+                    lime_top[["Field", "LIME rank", "PFI rank", "Share of explanations showing it"]],
+                    width=620,
+                    hide_index=True,
+                    column_config={
+                        "LIME rank": st.column_config.NumberColumn("Rank in aggregated LIME"),
+                        "PFI rank": st.column_config.NumberColumn("Rank in permutation importance"),
+                        "Share of explanations showing it": st.column_config.NumberColumn(
+                            "Shown in explanations", format="percent",
+                        ),
+                    },
+                )
+            with st.expander("Representative employees picked by SP-LIME"):
+                st.dataframe(
+                    pd.DataFrame(sp_lime["picked_employees"]),
+                    width="stretch",
+                    hide_index=True,
+                )
+                st.caption(
+                    f"Together, these five explanations cover {sp_lime['coverage']:.0%} of the "
+                    "total condition importance. SP-LIME picks for coverage of conditions, not for "
+                    f"balanced outcomes. Median local fit across all test employees: "
+                    f"{sp_lime['median_local_fit']:.2f}."
+                )
 
 st.markdown(
     """

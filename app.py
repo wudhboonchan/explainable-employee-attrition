@@ -42,6 +42,28 @@ cards = [
     ("Median time at company", f"{raw['YearsAtCompany'].median():g} years",
      "Middle value across all employees"),
 ]
+def show_explanation_table(table, *, formatters=None):
+    """Render all rows and allow headers and long explanations to wrap."""
+    st.markdown(
+        """
+<style>
+.explanation-table table { width: 100%; margin: 0; }
+.explanation-table th, .explanation-table td {
+    font-size: 0.875rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    vertical-align: top;
+}
+</style>
+"""
+        + '<div class="explanation-table">'
+        + table.to_html(index=False, escape=True, border=0, formatters=formatters)
+        + '</div>',
+        unsafe_allow_html=True,
+    )
+
+
 def show_metric_cards(cards, fractions, section_label, diagrams=None):
     if diagrams is None:
         diagrams = [""] * len(cards)
@@ -590,24 +612,16 @@ with explanations_tab:
                 "employees worsens without the field."
             )
             with st.expander("Compare the rankings"):
-                st.dataframe(
-                    lime_top[["Field", "LIME rank", "PFI rank", "Share of explanations showing it"]],
-                    width=620,
-                    hide_index=True,
-                    column_config={
-                        "LIME rank": st.column_config.NumberColumn("Rank in aggregated LIME"),
-                        "PFI rank": st.column_config.NumberColumn("Rank in permutation importance"),
-                        "Share of explanations showing it": st.column_config.NumberColumn(
-                            "Shown in explanations", format="percent",
-                        ),
+                ranking = lime_top.rename(columns={"Share of explanations showing it": "Shown in explanations"})
+                show_explanation_table(
+                    ranking[["Field", "LIME rank", "PFI rank", "Aggregated LIME importance", "Shown in explanations"]],
+                    formatters={
+                        "Aggregated LIME importance": "{:.3f}".format,
+                        "Shown in explanations": "{:.1%}".format,
                     },
                 )
             with st.expander("Representative employees picked by SP-LIME"):
-                st.dataframe(
-                    pd.DataFrame(sp_lime["picked_employees"]),
-                    width="stretch",
-                    hide_index=True,
-                )
+                show_explanation_table(pd.DataFrame(sp_lime["picked_employees"]))
                 st.caption(
                     f"Together, these five explanations cover {sp_lime['coverage']:.0%} of the "
                     "total condition importance. SP-LIME picks for coverage of conditions, not for "

@@ -1,325 +1,330 @@
 {
+  "model": "Random Forest",
+  "model_bundle_sha256": "20e52ff73b6548ad6db5260b4771adde3c16b9a23c60f58c04172dadfcb1a2d8",
   "threshold": 0.5,
   "cases": {
     "Clear prediction of leaving": {
+      "employee_id": 959,
       "actual": "Left",
       "prediction": "Left",
-      "left_score": 0.991705152267354,
+      "left_score": 0.834,
       "image": "lime-clear-leaving.png",
-      "interpretation": "Overtime, the Sales Representative role and six or fewer years of work experience pushed the local explanation toward Left. The employee did leave.",
+      "interpretation": "The forest's prediction matched the recorded outcome. Largest LIME weights shown were `OverTime=Yes` (+0.092, toward **Left**).",
       "weights": [
         {
           "Condition": "OverTime=Yes",
-          "LIME weight": 0.24279877600595243
+          "LIME weight": 0.09175543807642887
         },
         {
-          "Condition": "JobRole=Sales Representative",
-          "LIME weight": 0.16115605080261863
+          "Condition": "MonthlyIncome <= 2948.00",
+          "LIME weight": 0.03343144643280815
         },
         {
-          "Condition": "TotalWorkingYears <= 6.00",
-          "LIME weight": 0.13888278076373484
+          "Condition": "Age <= 30.00",
+          "LIME weight": 0.03157242795417026
+        },
+        {
+          "Condition": "StockOptionLevel=0",
+          "LIME weight": 0.02891218640029462
+        },
+        {
+          "Condition": "YearsAtCompany <= 3.00",
+          "LIME weight": 0.024768441475107678
+        },
+        {
+          "Condition": "Department=Sales",
+          "LIME weight": 0.024716689924684773
+        },
+        {
+          "Condition": "DistanceFromHome > 14.00",
+          "LIME weight": 0.024068011685260942
         },
         {
           "Condition": "JobLevel=1",
-          "LIME weight": -0.13238641537901222
-        },
-        {
-          "Condition": "BusinessTravel=Travel_Frequently",
-          "LIME weight": 0.12204118506232318
-        },
-        {
-          "Condition": "EnvironmentSatisfaction=1",
-          "LIME weight": 0.1168098641133413
-        },
-        {
-          "Condition": "NumCompaniesWorked <= 1.00",
-          "LIME weight": -0.1019876722007704
-        },
-        {
-          "Condition": "YearsWithCurrManager <= 2.00",
-          "LIME weight": 0.09700152997219433
+          "LIME weight": 0.021288789119235155
         }
       ],
       "reliability": {
         "runs": 10,
         "top3_in_every_run": true,
-        "runs_with_same_top3": 2,
-        "local_fit_min": 0.3325217951683962,
-        "local_fit_max": 0.35868801185774213,
-        "local_fit": 0.34360475670730195,
-        "same_direction_as_model": 8,
-        "conditions_shown": 8
+        "runs_with_same_top3": 6,
+        "local_fit_min": 0.5114631881345316,
+        "local_fit_max": 0.5462259820933184,
+        "local_fit": 0.5193371889927981,
+        "local_score": 0.33883742257178123,
+        "absolute_score_gap": 0.49516257742821873
       }
     },
     "Clear prediction of staying": {
+      "employee_id": 1804,
       "actual": "Stayed",
       "prediction": "Stayed",
-      "left_score": 0.002822905818457998,
+      "left_score": 0.012,
       "image": "lime-clear-staying.png",
-      "interpretation": "No overtime, no business travel and very high job satisfaction pushed the local explanation toward Stayed. The employee stayed.",
+      "interpretation": "The forest's prediction matched the recorded outcome. Largest LIME weights shown were `OverTime=No` (-0.089, toward **Stayed**).",
       "weights": [
         {
           "Condition": "OverTime=No",
-          "LIME weight": -0.24201916601217735
+          "LIME weight": -0.08913878327097048
         },
         {
-          "Condition": "BusinessTravel=Non-Travel",
-          "LIME weight": -0.15945778259789126
+          "Condition": "Department=Research & Development",
+          "LIME weight": -0.020591148380278874
+        },
+        {
+          "Condition": "StockOptionLevel=1",
+          "LIME weight": -0.02008015517855228
         },
         {
           "Condition": "JobSatisfaction=4",
-          "LIME weight": -0.09841169368918133
-        },
-        {
-          "Condition": "Department=Research & Development",
-          "LIME weight": -0.09236651897152685
+          "LIME weight": -0.01714908521568221
         },
         {
           "Condition": "DistanceFromHome <= 2.00",
-          "LIME weight": -0.0843618363927959
+          "LIME weight": -0.01647576920090172
         },
         {
-          "Condition": "MaritalStatus=Divorced",
-          "LIME weight": -0.07553645160816248
+          "Condition": "DailyRate > 1157.00",
+          "LIME weight": -0.01342561387482002
         },
         {
-          "Condition": "JobRole=Manufacturing Director",
-          "LIME weight": -0.06036866542432927
+          "Condition": "BusinessTravel=Non-Travel",
+          "LIME weight": -0.013252776903374282
         },
         {
-          "Condition": "EnvironmentSatisfaction=2",
-          "LIME weight": 0.05589305191757584
+          "Condition": "JobLevel=2",
+          "LIME weight": -0.012388566491185636
         }
       ],
       "reliability": {
         "runs": 10,
         "top3_in_every_run": true,
-        "runs_with_same_top3": 10,
-        "local_fit_min": 0.21590941745179337,
-        "local_fit_max": 0.2556933320137851,
-        "local_fit": 0.23419756104981138,
-        "same_direction_as_model": 8,
-        "conditions_shown": 8
+        "runs_with_same_top3": 8,
+        "local_fit_min": 0.39661778002025394,
+        "local_fit_max": 0.4276973878272151,
+        "local_fit": 0.40238921206888845,
+        "local_score": 0.04397161127991939,
+        "absolute_score_gap": 0.03197161127991939
       }
     },
     "Near the decision threshold": {
-      "actual": "Stayed",
+      "employee_id": 1053,
+      "actual": "Left",
       "prediction": "Left",
-      "left_score": 0.5041271680510371,
+      "left_score": 0.526,
       "image": "lime-near-threshold.png",
-      "interpretation": "No overtime pushed toward Stayed. The Laboratory Technician role and six or fewer years of work experience pushed toward Left. The employee stayed, so this was a false alert.",
+      "interpretation": "The forest's prediction matched the recorded outcome. Largest LIME weights shown were `OverTime=Yes` (+0.090, toward **Left**) and `Department=Research & Development` (-0.021, toward **Stayed**).",
       "weights": [
         {
-          "Condition": "OverTime=No",
-          "LIME weight": -0.24601669102356075
+          "Condition": "OverTime=Yes",
+          "LIME weight": 0.09046750295591693
         },
         {
-          "Condition": "JobRole=Laboratory Technician",
-          "LIME weight": 0.2016578075931235
+          "Condition": "MonthlyIncome <= 2948.00",
+          "LIME weight": 0.03183107476933948
         },
         {
-          "Condition": "TotalWorkingYears <= 6.00",
-          "LIME weight": 0.13820320356710641
+          "Condition": "Age <= 30.00",
+          "LIME weight": 0.030890952415797333
         },
         {
-          "Condition": "YearsWithCurrManager <= 2.00",
-          "LIME weight": 0.09896252475596708
+          "Condition": "EnvironmentSatisfaction=1",
+          "LIME weight": 0.028574929384075246
+        },
+        {
+          "Condition": "BusinessTravel=Travel_Frequently",
+          "LIME weight": 0.024136464426603655
+        },
+        {
+          "Condition": "YearsAtCompany <= 3.00",
+          "LIME weight": 0.022662593465337753
+        },
+        {
+          "Condition": "NumCompaniesWorked > 4.00",
+          "LIME weight": 0.022237901431431534
         },
         {
           "Condition": "Department=Research & Development",
-          "LIME weight": -0.0935164157130139
-        },
-        {
-          "Condition": "RelationshipSatisfaction=1",
-          "LIME weight": 0.07099334452304845
-        },
-        {
-          "Condition": "JobInvolvement=4",
-          "LIME weight": -0.06955547739836257
-        },
-        {
-          "Condition": "WorkLifeBalance=4",
-          "LIME weight": -0.06440825658480305
+          "LIME weight": -0.02114694470863704
         }
       ],
       "reliability": {
         "runs": 10,
         "top3_in_every_run": true,
-        "runs_with_same_top3": 10,
-        "local_fit_min": 0.2812050749971696,
-        "local_fit_max": 0.3169170754974432,
-        "local_fit": 0.30652238717052604,
-        "same_direction_as_model": 8,
-        "conditions_shown": 8
+        "runs_with_same_top3": 7,
+        "local_fit_min": 0.5053041042936743,
+        "local_fit_max": 0.5317310447705523,
+        "local_fit": 0.5037458784680255,
+        "local_score": 0.32148977903966147,
+        "absolute_score_gap": 0.20451022096033855
       }
     }
   },
-  "test_average_precision": 0.5612212444049638,
+  "test_average_precision": 0.45445788555248434,
   "top_features": [
     {
       "Field": "OverTime",
-      "Mean drop in average precision": 0.23140706720640639,
-      "Standard deviation": 0.02758389351126534
+      "Mean drop in average precision": 0.15381383527593614,
+      "Standard deviation": 0.020763908544883455
     },
     {
-      "Field": "JobSatisfaction",
-      "Mean drop in average precision": 0.06981229633858724,
-      "Standard deviation": 0.020935923892842476
-    },
-    {
-      "Field": "TotalWorkingYears",
-      "Mean drop in average precision": 0.06681101251232499,
-      "Standard deviation": 0.027939389135568163
-    },
-    {
-      "Field": "NumCompaniesWorked",
-      "Mean drop in average precision": 0.058355643902546016,
-      "Standard deviation": 0.016465193883695484
-    },
-    {
-      "Field": "YearsSinceLastPromotion",
-      "Mean drop in average precision": 0.05129694337216697,
-      "Standard deviation": 0.02587162503825146
-    },
-    {
-      "Field": "JobRole",
-      "Mean drop in average precision": 0.04155014776843742,
-      "Standard deviation": 0.02614950677549541
+      "Field": "MaritalStatus",
+      "Mean drop in average precision": 0.02577767969736615,
+      "Standard deviation": 0.009167633150832466
     },
     {
       "Field": "EnvironmentSatisfaction",
-      "Mean drop in average precision": 0.03916338307929048,
-      "Standard deviation": 0.02458927918616376
+      "Mean drop in average precision": 0.02053168180091698,
+      "Standard deviation": 0.009909250395745188
     },
     {
-      "Field": "JobLevel",
-      "Mean drop in average precision": 0.03359473156043932,
-      "Standard deviation": 0.028448357226420355
+      "Field": "BusinessTravel",
+      "Mean drop in average precision": 0.018411310912859788,
+      "Standard deviation": 0.00635479403960619
     },
     {
-      "Field": "JobInvolvement",
-      "Mean drop in average precision": 0.02864403411499652,
-      "Standard deviation": 0.013834516335554896
+      "Field": "JobSatisfaction",
+      "Mean drop in average precision": 0.016948292476958726,
+      "Standard deviation": 0.007443095375767492
     },
     {
-      "Field": "MonthlyIncome",
-      "Mean drop in average precision": 0.02597519537954157,
-      "Standard deviation": 0.0098008808710303
+      "Field": "StockOptionLevel",
+      "Mean drop in average precision": 0.01455519257831363,
+      "Standard deviation": 0.010252104677462471
+    },
+    {
+      "Field": "DistanceFromHome",
+      "Mean drop in average precision": 0.010291646300276628,
+      "Standard deviation": 0.008939077184423846
+    },
+    {
+      "Field": "Department",
+      "Mean drop in average precision": 0.009442905050444605,
+      "Standard deviation": 0.006120091585159288
+    },
+    {
+      "Field": "DailyRate",
+      "Mean drop in average precision": 0.00909135283504354,
+      "Standard deviation": 0.006826992771430313
+    },
+    {
+      "Field": "TrainingTimesLastYear",
+      "Mean drop in average precision": 0.00813389164742897,
+      "Standard deviation": 0.003290439646253393
     }
   ],
   "sp_lime": {
     "employees_explained": 294,
-    "median_local_fit": 0.3200710196792485,
-    "coverage": 0.7157576183715186,
-    "rank_correlation_with_pfi": 0.8184649610678532,
+    "median_local_fit": 0.45632696128512074,
+    "coverage": 0.8423328971517106,
+    "rank_correlation_with_pfi": 0.19785295067411282,
     "top_features": [
       {
         "Field": "OverTime",
-        "Aggregated LIME importance": 8.536721227134652,
+        "Aggregated LIME importance": 5.170622728097003,
         "Share of explanations showing it": 1.0,
         "LIME rank": 1,
         "PFI rank": 1
       },
       {
-        "Field": "JobLevel",
-        "Aggregated LIME importance": 5.12785665733549,
-        "Share of explanations showing it": 0.6292517006802721,
+        "Field": "StockOptionLevel",
+        "Aggregated LIME importance": 2.5045209822927745,
+        "Share of explanations showing it": 0.8979591836734694,
         "LIME rank": 2,
-        "PFI rank": 8
-      },
-      {
-        "Field": "TotalWorkingYears",
-        "Aggregated LIME importance": 4.861590891008518,
-        "Share of explanations showing it": 0.5476190476190477,
-        "LIME rank": 3,
-        "PFI rank": 3
-      },
-      {
-        "Field": "NumCompaniesWorked",
-        "Aggregated LIME importance": 4.832880351997196,
-        "Share of explanations showing it": 0.6904761904761905,
-        "LIME rank": 4,
-        "PFI rank": 4
-      },
-      {
-        "Field": "YearsWithCurrManager",
-        "Aggregated LIME importance": 4.540439583713347,
-        "Share of explanations showing it": 0.6462585034013606,
-        "LIME rank": 5,
-        "PFI rank": 13
-      },
-      {
-        "Field": "JobRole",
-        "Aggregated LIME importance": 4.501044551736923,
-        "Share of explanations showing it": 0.43197278911564624,
-        "LIME rank": 6,
         "PFI rank": 6
       },
       {
-        "Field": "YearsSinceLastPromotion",
-        "Aggregated LIME importance": 4.179633684656531,
-        "Share of explanations showing it": 0.5068027210884354,
-        "LIME rank": 7,
-        "PFI rank": 5
+        "Field": "Department",
+        "Aggregated LIME importance": 2.337866840440367,
+        "Share of explanations showing it": 0.891156462585034,
+        "LIME rank": 3,
+        "PFI rank": 8
       },
       {
-        "Field": "EnvironmentSatisfaction",
-        "Aggregated LIME importance": 4.0739691556831765,
-        "Share of explanations showing it": 0.5340136054421769,
+        "Field": "Age",
+        "Aggregated LIME importance": 2.224746601038115,
+        "Share of explanations showing it": 0.6836734693877551,
+        "LIME rank": 4,
+        "PFI rank": 26
+      },
+      {
+        "Field": "MonthlyIncome",
+        "Aggregated LIME importance": 1.9854420440120941,
+        "Share of explanations showing it": 0.5170068027210885,
+        "LIME rank": 5,
+        "PFI rank": 25
+      },
+      {
+        "Field": "YearsAtCompany",
+        "Aggregated LIME importance": 1.7258643943081295,
+        "Share of explanations showing it": 0.42857142857142855,
+        "LIME rank": 6,
+        "PFI rank": 28
+      },
+      {
+        "Field": "NumCompaniesWorked",
+        "Aggregated LIME importance": 1.6981474432973167,
+        "Share of explanations showing it": 0.47959183673469385,
+        "LIME rank": 7,
+        "PFI rank": 27
+      },
+      {
+        "Field": "JobLevel",
+        "Aggregated LIME importance": 1.5968271646941599,
+        "Share of explanations showing it": 0.4557823129251701,
         "LIME rank": 8,
-        "PFI rank": 7
+        "PFI rank": 19
       },
       {
         "Field": "MaritalStatus",
-        "Aggregated LIME importance": 3.638622682283301,
-        "Share of explanations showing it": 0.47619047619047616,
+        "Aggregated LIME importance": 1.5719215134043463,
+        "Share of explanations showing it": 0.41836734693877553,
         "LIME rank": 9,
-        "PFI rank": 11
+        "PFI rank": 2
       },
       {
-        "Field": "JobSatisfaction",
-        "Aggregated LIME importance": 3.5660811929543415,
-        "Share of explanations showing it": 0.445578231292517,
+        "Field": "DistanceFromHome",
+        "Aggregated LIME importance": 1.4759391079999131,
+        "Share of explanations showing it": 0.3945578231292517,
         "LIME rank": 10,
-        "PFI rank": 2
+        "PFI rank": 7
       }
     ],
     "picked_employees": [
       {
-        "Employee ID": 1303,
+        "Employee ID": 933,
         "Actual outcome": "Stayed",
         "Model prediction": "Stayed",
-        "Model score for Left": "23.7%",
-        "Top conditions": "OverTime=No (-0.26); TotalWorkingYears <= 6.00 (+0.14); JobLevel=1 (-0.13); MaritalStatus=Single (+0.12)"
+        "Model score for Left": "35.0%",
+        "Top conditions": "OverTime=No (-0.09); MonthlyIncome <= 2948.00 (+0.04); Age <= 30.00 (+0.03); StockOptionLevel=0 (+0.03)"
       },
       {
         "Employee ID": 327,
         "Actual outcome": "Stayed",
         "Model prediction": "Stayed",
-        "Model score for Left": "9.0%",
-        "Top conditions": "OverTime=Yes (+0.24); JobLevel=4 (+0.18); TotalWorkingYears > 15.00 (-0.18); NumCompaniesWorked > 4.00 (+0.14)"
+        "Model score for Left": "6.4%",
+        "Top conditions": "OverTime=Yes (+0.09); NumCompaniesWorked > 4.00 (+0.02); StockOptionLevel=1 (-0.02); DistanceFromHome > 14.00 (+0.02)"
       },
       {
-        "Employee ID": 954,
-        "Actual outcome": "Stayed",
-        "Model prediction": "Left",
-        "Model score for Left": "72.5%",
-        "Top conditions": "OverTime=No (-0.27); EnvironmentSatisfaction=1 (+0.12); YearsWithCurrManager <= 2.00 (+0.11); JobLevel=3 (+0.09)"
-      },
-      {
-        "Employee ID": 239,
+        "Employee ID": 644,
         "Actual outcome": "Stayed",
         "Model prediction": "Stayed",
-        "Model score for Left": "14.2%",
-        "Top conditions": "OverTime=No (-0.26); JobRole=Laboratory Technician (+0.20); YearsSinceLastPromotion > 3.00 (+0.19); BusinessTravel=Non-Travel (-0.15)"
+        "Model score for Left": "7.2%",
+        "Top conditions": "OverTime=No (-0.09); BusinessTravel=Travel_Frequently (+0.03); StockOptionLevel=1 (-0.02); EnvironmentSatisfaction=1 (+0.02)"
       },
       {
-        "Employee ID": 998,
+        "Employee ID": 1671,
         "Actual outcome": "Stayed",
         "Model prediction": "Stayed",
-        "Model score for Left": "28.7%",
-        "Top conditions": "OverTime=Yes (+0.24); TotalWorkingYears <= 6.00 (+0.13); JobRole=Healthcare Representative (-0.13); BusinessTravel=Travel_Frequently (+0.12)"
+        "Model score for Left": "1.6%",
+        "Top conditions": "OverTime=No (-0.09); Department=Research & Development (-0.02); NumCompaniesWorked <= 1.00 (-0.02); StockOptionLevel=2 (-0.02)"
+      },
+      {
+        "Employee ID": 2068,
+        "Actual outcome": "Stayed",
+        "Model prediction": "Stayed",
+        "Model score for Left": "10.8%",
+        "Top conditions": "OverTime=No (-0.09); StockOptionLevel=0 (+0.03); JobRole=Laboratory Technician (+0.02); Department=Research & Development (-0.02)"
       }
     ]
   }

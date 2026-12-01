@@ -6,7 +6,7 @@ This University of Passau AIBIS Exercise 2 project explores employee attrition i
 
 Open the [EDA notebook](Employee_Attrition_EDA.ipynb) on GitHub to read the saved tables, charts, and findings. The notebook describes the workforce, documents data quality and preparation decisions, and compares the percentage of employees who left by department, job role, overtime, business travel, and company tenure.
 
-The [ML notebook](Employee_Attrition_ML.ipynb) compares classifiers and evaluates Logistic Regression. Its final cell exports `model_metrics.json` for the dashboard. The dashboard displays workforce findings and preliminary model performance. The [XAI notebook](Employee_Attrition_XAI.ipynb) uses the fitted model exported by the ML notebook to explain three test-set predictions with LIME and compare global feature importance. It also checks the LIME explanations for stability across random seeds, compares them with the model's coefficients, and uses SP-LIME as a LIME-based global cross-check against permutation feature importance. The dashboard's Model Explanations tab reads `xai_results.json` and the LIME images in `slide-assets`.
+The [ML notebook](Employee_Attrition_ML.ipynb) selects a Random Forest configuration using training folds, evaluates it on the test split, and exports the fitted forest and `model_metrics.json`. The [XAI notebook](Employee_Attrition_XAI.ipynb) explains three forest predictions with LIME, checks the local fit, score gap and stability, and compares permutation feature importance with aggregated LIME. Its final cell exports `xai_results.json` and the charts in `slide-assets`. The dashboard reads these files.
 
 ## Run the dashboard
 
@@ -28,7 +28,7 @@ Open the local URL shown in the terminal. Press Ctrl+C in that terminal to stop 
    python -m pip install -r requirements-notebooks.txt
    ```
 
-3. Keep the [dataset CSV](WA_Fn-UseC_-HR-Employee-Attrition.csv) beside the notebook. Select your Python kernel and run all cells from top to bottom.
+3. Keep the [dataset CSV](WA_Fn-UseC_-HR-Employee-Attrition.csv) beside the notebooks. Select your Python kernel, run all cells in the ML notebook, then run all cells in the XAI notebook. The Random Forest grid and SP-LIME can each take several minutes.
 
 ## Work together on main
 

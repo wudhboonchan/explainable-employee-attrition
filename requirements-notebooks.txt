@@ -5,6 +5,5 @@ scipy
 # xai_model.joblib was exported with this version; the XAI notebook refuses to load it with another one
 scikit-learn==1.7.2
 joblib
-xgboost
 lime
 ipykernel

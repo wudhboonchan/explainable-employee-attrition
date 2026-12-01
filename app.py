@@ -315,6 +315,7 @@ with analysis_tab:
         plt.close(fig)
         st.caption("Each label shows the percentage who left and the count behind it (left / total).")
 
+metrics = None
 with performance_tab:
     st.subheader("Model performance on the test set")
     metrics_path = Path(__file__).with_name("model_metrics.json")
@@ -414,15 +415,26 @@ with performance_tab:
             """,
             unsafe_allow_html=True,
         )
+        st.caption(
+            f"Test average precision was {metrics['average_precision']:.3f}. "
+            "It measures how well the forest ranks employees who left across decision cutoffs."
+        )
         st.caption("These results are from synthetic data and do not support individual HR decisions.")
 
 with explanations_tab:
     st.subheader("Individual predictions with LIME")
     results_path = Path(__file__).with_name("xai_results.json")
-    if not results_path.is_file():
+    xai = json.loads(results_path.read_text(encoding="utf-8")) if results_path.is_file() else None
+    if xai is None:
         st.info("Run the export cell in the XAI notebook to view the explanations here.")
+    elif (
+        not metrics
+        or not xai.get("model_bundle_sha256")
+        or xai["model_bundle_sha256"] != metrics.get("model_bundle_sha256")
+    ):
+        st.info("Run the ML notebook, then the XAI notebook, to show matching model results.")
     else:
-        xai = json.loads(results_path.read_text(encoding="utf-8"))
+        st.caption(f"{xai['model']} · Test-set examples")
         cases = xai["cases"]
         st.markdown(
             """<style>
@@ -468,18 +480,29 @@ with explanations_tab:
                     use_container_width=True,
                 )
         case = cases[title]
+        reliability = case["reliability"]
+        st.caption(f"Employee {case['employee_id']}")
         show_metric_cards(
             [
                 ("Actual outcome", case["actual"], "Recorded in the test set"),
                 ("Model prediction", case["prediction"],
                  f"Decision threshold {xai['threshold']:.2%}"),
-                ("Model score for Left", f"{case['left_score']:.2%}",
+                ("Forest score for Left", f"{case['left_score']:.2%}",
                  "Score used to make the prediction"),
             ],
             [None, None, None],
             "Selected employee case",
         )
-        html_path = (results_path.parent / "slide-assets" / case["image"]).with_suffix(".html")
+        st.write(
+            f"**LIME approximation at this record:** {reliability['local_score']:.2%} · "
+            f"**Gap from the forest:** {reliability['absolute_score_gap'] * 100:.1f} percentage points · "
+            f"**Local fit (weighted R²):** {reliability['local_fit']:.2f}"
+        )
+        approximation_flags_left = reliability["local_score"] >= xai["threshold"]
+        if approximation_flags_left != (case["prediction"] == "Left"):
+            st.caption("The LIME approximation falls on the opposite side of the cutoff from the forest's score.")
+        image_path = results_path.parent / "slide-assets" / case["image"]
+        html_path = image_path.with_suffix(".html")
         if html_path.is_file():
             html = html_path.read_text(encoding="utf-8")
             max_weight = max(
@@ -505,8 +528,10 @@ with explanations_tab:
                 </script>""",
                 height=445,
             )
+        elif image_path.is_file():
+            st.image(str(image_path))
         else:
-            st.info("The LIME explanation is unavailable for this case.")
+            st.info("The LIME chart is unavailable. The table below lists its weights.")
         st.write(case["interpretation"])
         with st.expander("View exact LIME weights"):
             st.dataframe(
@@ -519,32 +544,25 @@ with explanations_tab:
                     "LIME weight": st.column_config.NumberColumn("LIME weight", format="%+.4f"),
                 },
             )
-            st.caption("Positive weights support Left. Negative weights support Stayed.")
-        reliability = case.get("reliability")
-        if reliability:
-            with st.expander("How reliable is this explanation?"):
-                runs = reliability["runs"]
-                same_top3 = reliability["runs_with_same_top3"]
-                stability = (
-                    f"The three strongest conditions appeared in all {runs} repeated LIME runs "
-                    "with different random seeds."
-                    if reliability["top3_in_every_run"]
-                    else f"Some of the three strongest conditions dropped out in repeated runs "
-                    f"with different random seeds ({runs} runs)."
-                )
-                order = f"Exactly the same top three came back in {same_top3} of {runs} runs."
-                if same_top3 < runs:
-                    order += " Conditions with nearly equal weights can swap places."
-                st.markdown(
-                    f"- **Stability:** {stability} {order}\n"
-                    f"- **Direction:** {reliability['same_direction_as_model']} of "
-                    f"{reliability['conditions_shown']} conditions point in the same direction as "
-                    "the Logistic Regression's own coefficients.\n"
-                    f"- **Local fit:** {reliability['local_fit']:.2f} (between "
-                    f"{reliability['local_fit_min']:.2f} and {reliability['local_fit_max']:.2f} "
-                    "across repeated runs). Read the directions and the group of conditions "
-                    "rather than the exact sizes."
-                )
+            st.caption("Positive weights raise LIME's local score for Left. Negative weights lower it.")
+        with st.expander("How reliable is this explanation?"):
+            runs = reliability["runs"]
+            same_top3 = reliability["runs_with_same_top3"]
+            top_three = (
+                f"The original top three all appeared somewhere in the list in each of the {runs} runs."
+                if reliability["top3_in_every_run"]
+                else "Some of the original top three dropped out of the list in repeated runs."
+            )
+            st.markdown(
+                f"- **Stability:** {same_top3} of {runs} runs had the same three strongest "
+                f"conditions, regardless of order. {top_three}\n"
+                f"- **Local fit:** Weighted R² ranged from {reliability['local_fit_min']:.2f} "
+                f"to {reliability['local_fit_max']:.2f} across those runs. It measures fit on "
+                "the generated records used to train the LIME approximation.\n"
+                "- **Score gap:** The gap above compares LIME with Random Forest on this "
+                "employee's actual record. A large gap limits what the chart can tell us "
+                "about the forest's decision."
+            )
 
         st.subheader("Global feature importance")
         st.caption(
@@ -609,7 +627,7 @@ with explanations_tab:
                 f"{sp_lime['rank_correlation_with_pfi']:.2f} (1.00 would be identical). "
                 "Aggregated LIME shows how strongly a field moves the score for generated "
                 "neighbours. Permutation importance shows how much the ranking of real test "
-                "employees worsens without the field."
+                "employees worsens when the field is shuffled."
             )
             with st.expander("Compare the rankings"):
                 ranking = lime_top.rename(columns={"Share of explanations showing it": "Shown in explanations"})

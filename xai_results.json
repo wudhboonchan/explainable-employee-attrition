@@ -108,55 +108,55 @@
       }
     },
     "Near the decision threshold": {
-      "employee_id": 1053,
-      "actual": "Left",
-      "prediction": "Left",
-      "left_score": 0.526,
+      "employee_id": 54,
+      "actual": "Stayed",
+      "prediction": "Stayed",
+      "left_score": 0.416,
       "image": "lime-near-threshold.png",
-      "interpretation": "The forest's prediction matched the recorded outcome. Largest LIME weights shown were `OverTime=Yes` (+0.090, toward **Left**) and `Department=Research & Development` (-0.021, toward **Stayed**).",
+      "interpretation": "The forest's prediction matched the recorded outcome. Largest LIME weights shown were `MonthlyIncome <= 2948.00` (+0.033, toward **Left**) and `OverTime=No` (-0.090, toward **Stayed**).",
       "weights": [
         {
-          "Condition": "OverTime=Yes",
-          "LIME weight": 0.09046750295591693
+          "Condition": "OverTime=No",
+          "LIME weight": -0.09039502050925033
         },
         {
           "Condition": "MonthlyIncome <= 2948.00",
-          "LIME weight": 0.03183107476933948
+          "LIME weight": 0.032531525347647784
         },
         {
           "Condition": "Age <= 30.00",
-          "LIME weight": 0.030890952415797333
-        },
-        {
-          "Condition": "EnvironmentSatisfaction=1",
-          "LIME weight": 0.028574929384075246
-        },
-        {
-          "Condition": "BusinessTravel=Travel_Frequently",
-          "LIME weight": 0.024136464426603655
+          "LIME weight": 0.0307552028317267
         },
         {
           "Condition": "YearsAtCompany <= 3.00",
-          "LIME weight": 0.022662593465337753
-        },
-        {
-          "Condition": "NumCompaniesWorked > 4.00",
-          "LIME weight": 0.022237901431431534
+          "LIME weight": 0.02462546169474911
         },
         {
           "Condition": "Department=Research & Development",
-          "LIME weight": -0.02114694470863704
+          "LIME weight": -0.02231106786710873
+        },
+        {
+          "Condition": "JobRole=Laboratory Technician",
+          "LIME weight": 0.020952336947787614
+        },
+        {
+          "Condition": "StockOptionLevel=1",
+          "LIME weight": -0.020525328427389952
+        },
+        {
+          "Condition": "JobLevel=1",
+          "LIME weight": 0.019878422127466766
         }
       ],
       "reliability": {
         "runs": 10,
         "top3_in_every_run": true,
-        "runs_with_same_top3": 7,
-        "local_fit_min": 0.5053041042936743,
-        "local_fit_max": 0.5317310447705523,
-        "local_fit": 0.5037458784680255,
-        "local_score": 0.32148977903966147,
-        "absolute_score_gap": 0.20451022096033855
+        "runs_with_same_top3": 10,
+        "local_fit_min": 0.48061206363600206,
+        "local_fit_max": 0.510932375722714,
+        "local_fit": 0.48918606125057584,
+        "local_score": 0.1900063206880356,
+        "absolute_score_gap": 0.22599367931196437
       }
     }
   },

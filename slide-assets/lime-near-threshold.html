@@ -37089,25 +37089,25 @@
 /***/ })
 /******/ ]);
 //# sourceMappingURL=bundle.js.map </script></head><body>
-        <div class="lime top_div" id="top_div6LZ55GCG67I5NO9"></div>
+        <div class="lime top_div" id="top_div0KCOPN8RI4R2FKY"></div>
         
         <script>
-        var top_div = d3.select('#top_div6LZ55GCG67I5NO9').classed('lime top_div', true);
+        var top_div = d3.select('#top_div0KCOPN8RI4R2FKY').classed('lime top_div', true);
         
             var pp_div = top_div.append('div')
                                 .classed('lime predict_proba', true);
             var pp_svg = pp_div.append('svg').style('width', '100%');
-            var pp = new lime.PredictProba(pp_svg, ["Stayed", "Left"], [0.474, 0.526]);
+            var pp = new lime.PredictProba(pp_svg, ["Stayed", "Left"], [0.584, 0.416]);
             
         
         var exp_div;
             var exp = new lime.Explanation(["Stayed", "Left"]);
         
                 exp_div = top_div.append('div').classed('lime explanation', true);
-                exp.show([["OverTime=Yes", 0.09046750295591693], ["MonthlyIncome <= 2948.00", 0.03183107476933948], ["Age <= 30.00", 0.030890952415797333], ["EnvironmentSatisfaction=1", 0.028574929384075246], ["BusinessTravel=Travel_Frequently", 0.024136464426603655], ["YearsAtCompany <= 3.00", 0.022662593465337753], ["NumCompaniesWorked > 4.00", 0.022237901431431534], ["Department=Research & Development", -0.02114694470863704]], 1, exp_div);
+                exp.show([["OverTime=No", -0.09039502050925033], ["MonthlyIncome <= 2948.00", 0.032531525347647784], ["Age <= 30.00", 0.0307552028317267], ["YearsAtCompany <= 3.00", 0.02462546169474911], ["Department=Research & Development", -0.02231106786710873], ["JobRole=Laboratory Technician", 0.020952336947787614], ["StockOptionLevel=1", -0.020525328427389952], ["JobLevel=1", 0.019878422127466766]], 1, exp_div);
                 
         var raw_div = top_div.append('div');
-            exp.show_raw_tabular([["OverTime=Yes", "True", 0.09046750295591693], ["MonthlyIncome", "2042.00", 0.03183107476933948], ["Age", "26.00", 0.030890952415797333], ["EnvironmentSatisfaction=1", "True", 0.028574929384075246], ["BusinessTravel=Travel_Frequently", "True", 0.024136464426603655], ["YearsAtCompany", "3.00", 0.022662593465337753], ["NumCompaniesWorked", "6.00", 0.022237901431431534], ["Department=Research & Development", "True", -0.02114694470863704]], 1, raw_div);
+            exp.show_raw_tabular([["OverTime=No", "True", -0.09039502050925033], ["MonthlyIncome", "2341.00", 0.032531525347647784], ["Age", "27.00", 0.0307552028317267], ["YearsAtCompany", "1.00", 0.02462546169474911], ["Department=Research & Development", "True", -0.02231106786710873], ["JobRole=Laboratory Technician", "True", 0.020952336947787614], ["StockOptionLevel=1", "True", -0.020525328427389952], ["JobLevel=1", "True", 0.019878422127466766]], 1, raw_div);
         
         </script>
         </div></body></html>

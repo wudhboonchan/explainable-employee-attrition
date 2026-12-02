@@ -9,7 +9,7 @@
       "prediction": "Left",
       "left_score": 0.9317200500691623,
       "image": "lime-clear-leaving.png",
-      "interpretation": "The forest's prediction matched the recorded outcome. Largest LIME weights shown were `OverTime=Yes` (+0.149, toward **Left**).",
+      "interpretation": "**Employee 959.** Random Forest gave this employee a score of **93.17%** for leaving. With a cutoff of **50.00%**, it flagged the employee as likely to leave. The employee did leave, so the alert was correct.\n\n**Strongest LIME signals toward leaving**\n\n- Worked overtime (**+0.1492**)\n- Monthly income \u2264 2,948 (recorded value 2,121) (**+0.0573**)\n- Age \u2264 30 (recorded value 19) (**+0.0519**)\n\n**How closely LIME matched the forest.** LIME estimated **59.33%** for leaving, a gap of **33.84 percentage points** from the forest. Both scores point to **Left** at this cutoff. The weights above explain how LIME reached its estimate.",
       "weights": [
         {
           "Condition": "OverTime=Yes",
@@ -61,7 +61,7 @@
       "prediction": "Stayed",
       "left_score": 0.038479250386880645,
       "image": "lime-clear-staying.png",
-      "interpretation": "The forest's prediction matched the recorded outcome. Largest LIME weights shown were `OverTime=No` (-0.148, toward **Stayed**).",
+      "interpretation": "**Employee 1804.** Random Forest gave this employee a score of **3.85%** for leaving. With a cutoff of **50.00%**, it predicted that the employee would stay. The employee stayed, so the prediction matched the record.\n\n**Strongest LIME signals toward staying**\n\n- Did not work overtime (**-0.1479**)\n- Stock option level 1 (**-0.0385**)\n- Worked in Research & Development (**-0.0364**)\n\n**How closely LIME matched the forest.** LIME estimated **11.49%** for leaving, a gap of **7.65 percentage points** from the forest. Both scores point to **Stayed** at this cutoff. The weights above explain how LIME reached its estimate.",
       "weights": [
         {
           "Condition": "OverTime=No",
@@ -113,7 +113,7 @@
       "prediction": "Left",
       "left_score": 0.596896279629591,
       "image": "lime-near-threshold.png",
-      "interpretation": "The employee stayed, so this was a false alert. Largest LIME weights shown were `MonthlyIncome <= 2948.00` (+0.056, toward **Left**) and `OverTime=No` (-0.148, toward **Stayed**).",
+      "interpretation": "**Employee 54.** Random Forest gave this employee a score of **59.69%** for leaving. With a cutoff of **50.00%**, it flagged the employee as likely to leave. The employee stayed, so this was a false alert.\n\n**Strongest LIME signals toward leaving**\n\n- Monthly income \u2264 2,948 (recorded value 2,341) (**+0.0560**)\n- Age \u2264 30 (recorded value 27) (**+0.0495**)\n- Years at the company \u2264 3 (recorded value 1) (**+0.0406**)\n\n**Strongest LIME signals toward staying**\n\n- Did not work overtime (**-0.1480**)\n- Stock option level 1 (**-0.0374**)\n- Worked in Research & Development (**-0.0335**)\n\n**How closely LIME matched the forest.** LIME estimated **34.71%** for leaving, a gap of **24.98 percentage points** from the forest. At the same cutoff, LIME's estimate points to **Stayed**, while the forest predicted **Left**. Read the weights as competing signals in LIME's estimate. This case shows where that estimate falls short of explaining the forest's alert.",
       "weights": [
         {
           "Condition": "OverTime=No",

@@ -7,3 +7,5 @@ scikit-learn==1.7.2
 joblib
 lime
 ipykernel
+# Used in the ML notebook's model comparison
+xgboost==3.1.1

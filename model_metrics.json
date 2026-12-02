@@ -1,12 +1,12 @@
 {
   "model": "Random Forest",
-  "configuration": "Random Forest (depth=None, leaf=1, max_features=sqrt)",
+  "configuration": "Random Forest (depth=None, leaf=5, max_features=sqrt)",
   "threshold": 0.5,
   "evaluation": "Preliminary test results",
-  "true_negative": 244,
-  "false_positive": 3,
-  "false_negative": 42,
-  "true_positive": 5,
-  "average_precision": 0.45445788555248434,
-  "model_bundle_sha256": "20e52ff73b6548ad6db5260b4771adde3c16b9a23c60f58c04172dadfcb1a2d8"
+  "true_negative": 224,
+  "false_positive": 23,
+  "false_negative": 28,
+  "true_positive": 19,
+  "average_precision": 0.44299000633356506,
+  "model_bundle_sha256": "363fe636e5182c80b9dbdbb5824080210a490c11176f0905a3295ad057e423ba"
 }

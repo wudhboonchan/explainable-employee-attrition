@@ -37089,25 +37089,25 @@
 /***/ })
 /******/ ]);
 //# sourceMappingURL=bundle.js.map </script></head><body>
-        <div class="lime top_div" id="top_divTLXCKRN0Z7KRVO6"></div>
+        <div class="lime top_div" id="top_divKPRJYOPDAX5GGR6"></div>
         
         <script>
-        var top_div = d3.select('#top_divTLXCKRN0Z7KRVO6').classed('lime top_div', true);
+        var top_div = d3.select('#top_divKPRJYOPDAX5GGR6').classed('lime top_div', true);
         
             var pp_div = top_div.append('div')
                                 .classed('lime predict_proba', true);
             var pp_svg = pp_div.append('svg').style('width', '100%');
-            var pp = new lime.PredictProba(pp_svg, ["Stayed", "Left"], [0.166, 0.834]);
+            var pp = new lime.PredictProba(pp_svg, ["Stayed", "Left"], [0.06827994993083768, 0.931720050069162]);
             
         
         var exp_div;
             var exp = new lime.Explanation(["Stayed", "Left"]);
         
                 exp_div = top_div.append('div').classed('lime explanation', true);
-                exp.show([["OverTime=Yes", 0.09175543807642887], ["MonthlyIncome <= 2948.00", 0.03343144643280815], ["Age <= 30.00", 0.03157242795417026], ["StockOptionLevel=0", 0.02891218640029462], ["YearsAtCompany <= 3.00", 0.024768441475107678], ["Department=Sales", 0.024716689924684773], ["DistanceFromHome > 14.00", 0.024068011685260942], ["JobLevel=1", 0.021288789119235155]], 1, exp_div);
+                exp.show([["OverTime=Yes", 0.14923009373677062], ["MonthlyIncome <= 2948.00", 0.05734454556944507], ["Age <= 30.00", 0.05185171580270535], ["StockOptionLevel=0", 0.04868407868092668], ["YearsAtCompany <= 3.00", 0.04225878977625751], ["Department=Sales", 0.03593169068620758], ["DistanceFromHome > 14.00", 0.03496880931250705], ["MaritalStatus=Single", 0.03351625588814496]], 1, exp_div);
                 
         var raw_div = top_div.append('div');
-            exp.show_raw_tabular([["OverTime=Yes", "True", 0.09175543807642887], ["MonthlyIncome", "2121.00", 0.03343144643280815], ["Age", "19.00", 0.03157242795417026], ["StockOptionLevel=0", "True", 0.02891218640029462], ["YearsAtCompany", "1.00", 0.024768441475107678], ["Department=Sales", "True", 0.024716689924684773], ["DistanceFromHome", "21.00", 0.024068011685260942], ["JobLevel=1", "True", 0.021288789119235155]], 1, raw_div);
+            exp.show_raw_tabular([["OverTime=Yes", "True", 0.14923009373677062], ["MonthlyIncome", "2121.00", 0.05734454556944507], ["Age", "19.00", 0.05185171580270535], ["StockOptionLevel=0", "True", 0.04868407868092668], ["YearsAtCompany", "1.00", 0.04225878977625751], ["Department=Sales", "True", 0.03593169068620758], ["DistanceFromHome", "21.00", 0.03496880931250705], ["MaritalStatus=Single", "True", 0.03351625588814496]], 1, raw_div);
         
         </script>
         </div></body></html>

@@ -20,8 +20,6 @@
 #medco-review .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 #medco-review header{border-bottom:1px solid var(--line)}
 #medco-review .top{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;min-height:62px;padding-block:10px}
-#medco-review .brand{display:flex;align-items:center;gap:8px;font-weight:730}
-#medco-review .brand i{background:var(--brand);height:21px;width:4px;border-radius:2px}
 #medco-review .sample{font-size:13px;color:var(--muted)}
 #medco-review .medco-nav{display:flex;gap:clamp(7px,2vw,22px);flex-wrap:wrap;border-bottom:1px solid var(--line)}
 #medco-review .medco-nav button{position:relative;background:none;border:0;padding:11px 3px;color:var(--muted);min-height:45px}
@@ -140,8 +138,7 @@
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 21px;
   min-height:62px;padding:10px 13px 10px 17px;background:var(--surface);border:1px solid var(--line);border-radius:16px;
 }
-#medco-review .brand{gap:9px;color:#d77400;font-size:clamp(20px,2.4vw,28px);line-height:1.15}
-#medco-review .brand i{height:20px}
+#medco-review .brand{color:#d77400;font-size:clamp(20px,2.4vw,28px);font-weight:730;line-height:1.15}
 #medco-review .medco-nav{border:0;gap:3px;padding:3px;background:var(--page);border-radius:10px;max-width:100%}
 #medco-review .medco-nav button{padding:7px clamp(7px,1.3vw,12px);min-height:34px;border-radius:8px;line-height:1.3}
 #medco-review .medco-nav button[aria-current="page"]{background:var(--brand-soft);color:var(--brand-text)}
@@ -204,7 +201,7 @@
   <header>
     <div class="shell">
       <div class="chrome">
-        <div class="brand"><i aria-hidden="true"></i>Passau MedCo</div>
+        <div class="brand">Passau MedCo</div>
         <nav class="medco-nav" aria-label="Dashboard sections">
           <button type="button" data-screen="workforce" aria-controls="medco-passau-workforce" aria-current="page">Who left</button>
           <button type="button" data-screen="performance" aria-controls="medco-passau-model">How the model did</button>

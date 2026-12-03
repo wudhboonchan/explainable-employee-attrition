@@ -28,7 +28,10 @@ Open the local URL shown in the terminal. Press Ctrl+C in that terminal to stop 
    python -m pip install -r requirements-notebooks.txt
    ```
 
-3. Keep the [dataset CSV](WA_Fn-UseC_-HR-Employee-Attrition.csv) beside the notebooks. Select your Python kernel, run all cells in the ML notebook, then run all cells in the XAI notebook. The Random Forest grid and SP-LIME can each take several minutes.
+3. From the repository root, run `python run_notebooks.py`. In VS Code, select the Python interpreter, then choose **Tasks: Run Task** → **Run ML and XAI locally**. Save any notebook edits before starting the task.
+4. Open the executed notebooks and generated files in the run directory printed in the terminal, under `.local-runs/`. Use the notebooks in that directory for interactive reruns. The Random Forest grid and SP-LIME can each take several minutes.
+
+To update the published notebooks and dashboard data, open the repository notebooks and run ML followed by XAI there. Review the saved notebooks, model, metrics and slide assets together before committing.
 
 ## Work together on main
 

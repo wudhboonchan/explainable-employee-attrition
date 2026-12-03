@@ -6,7 +6,7 @@ This University of Passau AIBIS Exercise 2 project explores employee attrition i
 
 Open the [EDA notebook](Employee_Attrition_EDA.ipynb) on GitHub to read the saved tables, charts, and findings. The notebook describes the workforce, documents data quality and preparation decisions, and compares the percentage of employees who left by department, job role, overtime, business travel, and company tenure.
 
-The [ML notebook](Employee_Attrition_ML.ipynb) selects a Random Forest configuration using training folds, evaluates it on the test split, and exports the fitted forest and `model_metrics.json`. The [XAI notebook](Employee_Attrition_XAI.ipynb) explains three forest predictions with LIME, checks the local fit, score gap and stability, and compares permutation feature importance with aggregated LIME. Its final cell exports `xai_results.json` and the charts in `slide-assets`. The dashboard reads these files.
+The [ML notebook](Employee_Attrition_ML.ipynb) selects a Random Forest configuration using training folds, evaluates it on the test split, and exports the fitted forest and `model_metrics.json`. The [XAI notebook](Employee_Attrition_XAI.ipynb) explains three forest predictions with LIME, checks the local fit, score gap and stability, and compares permutation feature importance with aggregated LIME. Its final cell exports `xai_results.json` and the charts in `slide-assets`. The presentation dashboard shows a fixed snapshot of the reviewed results in `dashboard.html`.
 
 ## Run the dashboard
 

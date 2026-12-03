@@ -1,0 +1,332 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Poppins:wght@400;500;600;700&display=swap');
+#medco-review{
+  color-scheme:light;
+  --bg:#fff;--ink:#20282f;--muted:#505b62;--line:#dce1e4;--wash:#f3f5f6;
+  --brand:#fd8900;--brand-text:#8a3c00;--brand-soft:#fff1df;--quiet:#647580;--deep:#253745;
+  width:100%;background:var(--bg);color:var(--ink);font:500 15px/1.49 "Poppins","Avenir Next","Segoe UI",sans-serif;text-align:left;
+}
+#medco-review *,#medco-review *::before,#medco-review *::after{box-sizing:border-box}
+#medco-review [hidden]{display:none!important}
+#medco-review :is(h1,h2,h3,p,figure,dl,dd){margin:0}
+#medco-review h1{font-size:clamp(29px,4.2vw,45px);line-height:1.04;font-weight:650;letter-spacing:-.043em}
+#medco-review h2{font-size:20px;line-height:1.2;font-weight:650;letter-spacing:-.02em}
+#medco-review h3{font-size:15px;line-height:1.3;font-weight:680}
+#medco-review button{font:inherit}
+#medco-review :is(button,summary):focus-visible{outline:2px solid var(--brand-text);outline-offset:3px}
+#medco-review .shell{max-width:1180px;margin:auto;padding-inline:clamp(15px,4vw,36px)}
+#medco-review .muted{color:var(--muted)}
+#medco-review .small{font-size:13px}
+#medco-review .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+#medco-review header{border-bottom:1px solid var(--line)}
+#medco-review .top{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;min-height:62px;padding-block:10px}
+#medco-review .brand{display:flex;align-items:center;gap:8px;font-weight:730}
+#medco-review .brand i{background:var(--brand);height:21px;width:4px;border-radius:2px}
+#medco-review .sample{font-size:13px;color:var(--muted)}
+#medco-review .medco-nav{display:flex;gap:clamp(7px,2vw,22px);flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#medco-review .medco-nav button{position:relative;background:none;border:0;padding:11px 3px;color:var(--muted);min-height:45px}
+#medco-review .medco-nav button[aria-current="page"]{color:var(--ink);font-weight:680}
+#medco-review .medco-nav button[aria-current="page"]::after{position:absolute;content:"";bottom:-1px;left:2px;right:2px;height:3px;background:var(--brand);border-radius:1px}
+#medco-review .medco-nav button:hover{color:var(--brand-text)}
+#medco-review main{padding-block:26px 25px}
+#medco-review .dashboard-footer{border-top:1px solid var(--line);padding-block:13px 15px;color:var(--muted);font:400 12px/1.6 "JetBrains Mono",monospace;text-align:center}
+#medco-review .intro{display:grid;gap:8px;margin-bottom:24px}
+#medco-review .intro p{max-width:670px;color:var(--muted)}
+#medco-review .board{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);gap:clamp(18px,4vw,42px);align-items:start}
+#medco-review .support{padding:18px;background:var(--wash);border-radius:10px}
+#medco-review .support h2{margin-bottom:7px}
+#medco-review .support p{color:var(--muted)}
+#medco-review .support .ideas{margin-top:17px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:13px}
+#medco-review .ideas p{font-size:13px;margin-top:3px}
+#medco-review .field-header{display:grid;gap:4px;margin-bottom:15px}
+#medco-review .comparison{display:grid;grid-template-columns:31px minmax(0,1fr);column-gap:9px}
+#medco-review .ticks{display:flex;flex-direction:column;justify-content:space-between;align-items:end;height:153px;color:var(--muted);font-size:12px;line-height:1}
+#medco-review .plot{height:153px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;border-bottom:1px solid var(--line);
+ background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%)}
+#medco-review .column{display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;position:relative}
+#medco-review .column strong{font-size:21px;font-weight:680;position:absolute;bottom:calc(var(--height)*1% + 3px)}
+#medco-review .column i{width:min(70%,102px);height:calc(var(--height)*1%);background:var(--brand);border-radius:5px 5px 0 0}
+#medco-review .column.reference i{background:#aebdc6}
+#medco-review .category-names{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;padding-top:7px}
+#medco-review .category-names span{display:block;color:var(--muted);font-size:13px}
+#medco-review .more-groups{border-top:1px solid var(--line);margin-top:19px;padding-top:11px;display:grid;gap:7px}
+#medco-review .comparison-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+#medco-review .comparison-row strong{font-weight:650}
+#medco-review .support.alert{background:var(--brand-soft);border-left:3px solid var(--brand)}
+#medco-review .support.alert h2{color:var(--brand-text)}
+#medco-review details{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#medco-review details p{margin-top:6px;color:var(--muted)}
+#medco-review summary{font-weight:650;color:var(--brand-text)}
+#medco-review .cases{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 15px}
+#medco-review .cases button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 9px;color:var(--muted);min-height:39px}
+#medco-review .cases button[aria-pressed="true"]{border-color:#e4a45f;background:var(--brand-soft);color:var(--brand-text);font-weight:650}
+#medco-review .case-header h3{font-size:18px}
+#medco-review .case-header p{margin-top:3px}
+#medco-review .scores{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:12px 0 0}
+#medco-review .scores span{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+#medco-review .scores span::before{content:"";flex:0 0 8px;height:8px;background:var(--deep);border-radius:50%}
+#medco-review .scores div:last-child span::before{border-radius:0;transform:rotate(45deg);background:var(--brand-text)}
+#medco-review .scores strong{display:block;font-size:26px;font-weight:650;letter-spacing:-.04em}
+#medco-review .score-line{position:relative;height:22px;border-bottom:1px solid var(--line)}
+#medco-review .score-line .cutoff{position:absolute;left:50%;height:21px;border-left:1px dashed var(--muted)}
+#medco-review .score-line .dot{position:absolute;top:7px;width:9px;height:9px;transform:translateX(-50%);border-radius:50%;background:var(--deep)}
+#medco-review .score-line .diamond{border-radius:0;transform:translateX(-50%) rotate(45deg);background:var(--brand-text)}
+#medco-review .score-labels{display:flex;justify-content:space-between;gap:3px;font-size:12px;color:var(--muted);margin:4px 0 8px}
+#medco-review .case-reading{background:var(--brand-soft);padding:8px 10px;border-radius:5px;font-size:13px;margin-bottom:12px}
+#medco-review .directions{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+#medco-review .directions section{padding-top:5px}
+#medco-review .directions h3,#medco-review .directions li{font-size:13px;color:var(--muted)}
+#medco-review .directions ul,#medco-review .weights{padding:0;margin:6px 0 0;list-style:none;display:grid;gap:5px;font-size:13px}
+#medco-review .weights li{display:flex;justify-content:space-between;gap:5px}
+#medco-review .track{height:6px;background:#dce3e6;border-radius:3px}
+#medco-review .track i{display:block;height:100%;width:calc(var(--bar)*1%);background:#8598a2;border-radius:3px}
+#medco-review .track .strong,#medco-review .toward-left i{background:var(--brand)}
+#medco-review .ranks{display:grid;gap:10px}
+#medco-review .ranks dt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;font-size:14px}
+#medco-review .ranks dd,#medco-review .directions .track{margin-top:4px}
+#medco-review .foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:23px;padding-top:8px}
+@media(max-width:680px){#medco-review .board{grid-template-columns:1fr}}
+@media(max-width:380px){
+ #medco-review .medco-nav{gap:7px} #medco-review .medco-nav button,#medco-review .cases button{font-size:13px}
+ #medco-review .cases button{padding-inline:6px;min-height:44px}
+ #medco-review .scores span{min-height:41px;align-items:flex-start}
+ #medco-review .scores span::before{margin-top:5px}
+}
+
+#medco-review .case-board{display:grid;gap:32px}
+#medco-review .case-header{margin-top:5px}
+#medco-review .case-score{margin:21px 0 13px;padding:20px 20px 16px;border:1px solid var(--line);border-radius:8px}
+#medco-review .case-score .scores{margin:0;gap:8px 20px}
+#medco-review .case-score .scores strong{margin-top:3px;font-size:30px}
+#medco-review .case-score .score-line{height:45px;margin-top:27px}
+#medco-review .case-score .score-line .cutoff{height:44px}
+#medco-review .case-score .score-line .dot{top:18px;width:11px;height:11px}
+#medco-review .case-score .score-labels{margin:9px 0 0}
+#medco-review .case-reading{margin-bottom:20px}
+#medco-review .factor-intro p{margin-top:4px}
+#medco-review .directions{gap:clamp(16px,4vw,36px);margin-top:13px}
+#medco-review .directions section{padding:10px 0 0;border-top:1px solid var(--line)}
+#medco-review .directions section:only-child{grid-column:1/-1}
+#medco-review .directions section:only-child ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,4vw,36px)}
+#medco-review .directions h3{color:var(--ink);font-size:15px}
+#medco-review .directions ul{gap:11px}
+#medco-review .directions .track{margin-top:5px}
+#medco-review .factor-label{display:flex;align-items:baseline;justify-content:space-between;gap:5px 10px}
+#medco-review .factor-label strong{font-weight:600;color:var(--ink)}
+#medco-review .global-summary .ranks{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+@media(max-width:570px){
+ #medco-review .case-score{padding:15px}
+ #medco-review .directions,#medco-review .directions section:only-child ul,#medco-review .global-summary .ranks{grid-template-columns:1fr}
+}
+#medco-review .alert-results{display:grid;gap:21px}
+#medco-review .alert-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:11px}
+#medco-review .alert-counts div{display:grid;grid-template-areas:"number" "label";align-content:start;gap:4px;padding:12px 13px;background:var(--wash);border-radius:8px}
+#medco-review .alert-counts dt{grid-area:label;font-size:14px;color:var(--muted)}
+#medco-review .alert-counts dd{grid-area:number;font-size:34px;line-height:1;font-weight:650;letter-spacing:-.035em}
+#medco-review .alert-counts .alert-error{background:var(--brand-soft)}
+#medco-review .alert-counts .alert-error dd{color:var(--brand-text)}
+#medco-review .alert-details{margin-top:0}
+#medco-review .alert-table{width:100%;margin-top:10px;border-collapse:collapse;font-size:14px}
+#medco-review .alert-table caption{text-align:left;padding-block:5px}
+#medco-review .alert-table :is(th,td){text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}
+#medco-review{
+  --page:#f4f5f6;--surface:#fff;--line:#e4e6e9;--brand-soft:#fff1df;
+  --warm-deep:#843706;--warm-light:#ffebdb;
+  background:var(--page);
+}
+#medco-review .shell{padding-inline:clamp(14px,3.8vw,36px)}
+#medco-review header{border:0;padding:clamp(12px,2.4vw,23px) 0 0}
+#medco-review .chrome{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 21px;
+  min-height:62px;padding:10px 13px 10px 17px;background:var(--surface);border:1px solid var(--line);border-radius:16px;
+}
+#medco-review .brand{gap:9px}
+#medco-review .brand i{height:20px}
+#medco-review .medco-nav{border:0;gap:3px;padding:3px;background:var(--page);border-radius:10px;max-width:100%}
+#medco-review .medco-nav button{padding:7px clamp(7px,1.3vw,12px);min-height:34px;border-radius:8px;line-height:1.3}
+#medco-review .medco-nav button[aria-current="page"]{background:var(--brand-soft);color:var(--brand-text)}
+#medco-review .medco-nav button[aria-current="page"]::after{display:none}
+#medco-review main{padding-block:clamp(24px,4.2vw,41px) 29px}
+#medco-review .intro{gap:6px;margin-bottom:clamp(18px,2.9vw,27px)}
+#medco-review h1{font-size:clamp(28px,4.1vw,43px);font-weight:600;letter-spacing:-.043em}
+#medco-review h2{font-size:clamp(18px,2.25vw,22px);font-weight:600}
+#medco-review .intro p{font-size:14px}
+#medco-review .dash-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,2vw,19px)}
+#medco-review .dash-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:clamp(16px,2.35vw,23px)}
+#medco-review .c12{grid-column:span 12}
+#medco-review .c8{grid-column:span 8}
+#medco-review .c6{grid-column:span 6}
+#medco-review .c4{grid-column:span 4}
+#medco-review .dash-stack{display:grid;gap:clamp(12px,2vw,19px);grid-template-rows:auto 1fr}
+#medco-review .metric-card{background:var(--warm-deep);border-color:var(--warm-deep);color:#fff}
+#medco-review .metric-card h2{font-size:15px}
+#medco-review .metric-card .metric{display:block;font-size:clamp(38px,5.7vw,58px);letter-spacing:-.052em;line-height:1.03;font-weight:600;margin:11px 0 6px}
+#medco-review .metric-card p{color:var(--warm-light);font-size:13px}
+#medco-review .other-groups{display:grid;gap:12px;margin-top:12px}
+#medco-review .other-groups dt{font-size:13px;color:var(--muted)}
+#medco-review .other-groups dd{font-weight:600;margin-top:3px}
+#medco-review .feature-card .field-header{margin-bottom:20px}
+#medco-review .feature-card .plot,#medco-review .feature-card .ticks{height:clamp(133px,18vw,180px)}
+#medco-review .feature-card .column i{width:min(68%,112px);border-radius:8px 8px 0 0}
+#medco-review .action-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 24px;margin-top:13px}
+#medco-review .action-grid p{margin-top:4px;color:var(--muted);font-size:13px}
+#medco-review .summary-note{font-size:12px;color:var(--muted);margin-top:15px}
+#medco-review .alert-card .alert-counts{margin-top:14px}
+#medco-review .alert-card .alert-counts div{padding:13px 12px}
+#medco-review .alert-card .alert-counts dt{font-size:13px}
+#medco-review .alert-next{background:var(--brand-soft);border-color:#f5dec3;display:grid;gap:6px}
+#medco-review .alert-next h2{color:var(--brand-text)}
+#medco-review .alert-next p{color:var(--muted)}
+#medco-review .details-card details:first-child{border-top:0;padding-top:0}
+#medco-review .case-board{gap:clamp(12px,2vw,19px)}
+#medco-review .case-picker{margin-bottom:clamp(12px,2vw,19px)}
+#medco-review .case-picker .cases{margin-bottom:0}
+#medco-review .case-dashboard .case-score{background:var(--page);border:0;border-radius:12px;margin-top:17px}
+#medco-review .case-dashboard .case-reading{margin-bottom:0}
+#medco-review .case-dashboard .case-header{margin-top:10px}
+#medco-review .case-board .factor-card .directions{gap:clamp(16px,4vw,37px)}
+#medco-review .global-summary .field-header{margin-bottom:16px}
+#medco-review .global-summary .ranks{row-gap:14px}
+@media(max-width:680px){
+ #medco-review .c8,#medco-review .c6,#medco-review .c4{grid-column:span 12}
+ #medco-review .dash-stack{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+}
+@media(max-width:460px){
+ #medco-review .dash-stack,#medco-review .action-grid{grid-template-columns:1fr}
+ #medco-review .chrome{padding-inline:10px;gap:9px}
+ #medco-review .medco-nav{gap:1px}
+ #medco-review .medco-nav button{font-size:12px;padding:6px 6px;min-height:43px}
+ #medco-review .alert-counts{gap:7px}
+}
+</style>
+
+<div id="medco-review" aria-label="Passau MedCo dashboard preview">
+  <header>
+    <div class="shell">
+      <div class="chrome">
+        <div class="brand"><i aria-hidden="true"></i>Passau MedCo</div>
+        <nav class="medco-nav" aria-label="Dashboard sections">
+          <button type="button" data-screen="workforce" aria-controls="medco-passau-workforce" aria-current="page">Who left</button>
+          <button type="button" data-screen="performance" aria-controls="medco-passau-model">How the model did</button>
+          <button type="button" data-screen="explanations" aria-controls="medco-passau-cases">Why these scores</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="medco-passau-workforce" data-panel="workforce" aria-labelledby="medco-passau-workforce-title">
+      <div class="intro">
+        <h1 id="medco-passau-workforce-title">Employee departures</h1>
+        <p>Departure patterns in the simulated workforce data.</p>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-stack c4">
+          <section class="dash-card metric-card" aria-labelledby="medco-left-share">
+            <h2 id="medco-left-share">Share of employees who left</h2>
+            <strong class="metric num">16.1%</strong>
+            <p>237 of 1,470 people in the sample</p>
+          </section>
+          <section class="dash-card" aria-labelledby="medco-more-groups">
+            <h2 id="medco-more-groups">Other groups worth a look</h2>
+            <dl class="other-groups">
+              <div><dt>Frequent travel versus no travel</dt><dd class="num">24.9% vs 8.0%</dd></div>
+              <div><dt>0–1 years versus 10+ years at the company</dt><dd class="num">34.9% vs 10.4%</dd></div>
+            </dl>
+          </section>
+        </div>
+        <figure class="dash-card feature-card c8" aria-labelledby="medco-passau-overtime">
+          <figcaption class="field-header"><h2 id="medco-passau-overtime">Departures by overtime status</h2><p class="small muted">Percentage of each group who left</p></figcaption>
+          <div class="comparison">
+            <div class="ticks" aria-hidden="true"><span>40%</span><span>30%</span><span>20%</span><span>10%</span><span>0%</span></div>
+            <div class="plot">
+              <div class="column" style="--height:76.25"><strong class="num">30.5%</strong><i aria-hidden="true"></i></div>
+              <div class="column reference" style="--height:26"><strong class="num">10.4%</strong><i aria-hidden="true"></i></div>
+            </div>
+            <div class="category-names">
+              <div><strong>Worked overtime</strong><span>127 of 416 left</span></div>
+              <div><strong>No overtime</strong><span>110 of 1,054 left</span></div>
+            </div>
+          </div>
+        </figure>
+        <section class="dash-card c12" aria-labelledby="medco-next-steps">
+          <h2 id="medco-next-steps">What HR can check first</h2>
+          <div class="action-grid">
+            <div><h3>Workload and staffing</h3><p>Compare overtime within the same jobs and ask how shift coverage affects workload.</p></div>
+            <div><h3>New hires’ experience</h3><p>Check onboarding feedback and ask recent leavers what made them consider leaving.</p></div>
+          </div>
+          <p class="summary-note">These are leads from a sample. HR needs separate evidence to establish why people left.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="medco-passau-model" data-panel="performance" aria-labelledby="medco-passau-model-title" hidden>
+      <div class="intro">
+        <h1 id="medco-passau-model-title">How well did the alerts work?</h1>
+        <p>Preliminary test on 294 simulated employee records. An alert started at a score of 50%.</p>
+      </div>
+      <div class="dash-grid">
+        <section class="dash-card alert-card c6" aria-labelledby="medco-leavers">
+          <h2 id="medco-leavers">Of the 47 people who left</h2>
+          <dl class="alert-counts">
+            <div><dt>Correctly flagged</dt><dd class="num">19</dd></div>
+            <div class="alert-error"><dt>Missed by the model</dt><dd class="num">28</dd></div>
+          </dl>
+        </section>
+        <section class="dash-card alert-card c6" aria-labelledby="medco-flagged">
+          <h2 id="medco-flagged">Of the 42 people the model flagged</h2>
+          <dl class="alert-counts">
+            <div><dt>Actually left</dt><dd class="num">19</dd></div>
+            <div class="alert-error"><dt>Actually stayed</dt><dd class="num">23</dd></div>
+          </dl>
+        </section>
+        <aside class="dash-card alert-next c12" aria-labelledby="medco-alert-verdict">
+          <h2 id="medco-alert-verdict">Can HR act on these alerts?</h2>
+          <p>Test the model on real workforce data before using alerts in decisions about employees. Check how many people the model misses and how many it flags incorrectly.</p>
+        </aside>
+        <section class="dash-card details-card c12" aria-label="More about the test">
+          <details class="alert-details">
+            <summary>See all 294 test results</summary>
+            <table class="alert-table">
+              <caption class="muted small">What happened and whether the model raised an alert</caption>
+              <thead><tr><th scope="col">What happened</th><th scope="col">Alert raised</th><th scope="col">No alert</th></tr></thead>
+              <tbody><tr><th scope="row">Left</th><td>19</td><td>28</td></tr><tr><th scope="row">Stayed</th><td>23</td><td>224</td></tr></tbody>
+            </table>
+          </details>
+          <details class="alert-details"><summary>What happens if we lower the threshold?</summary><p>In the training comparison, lowering it from 50% to 30% flagged 65 more people who left and wrongly flagged 199 more who stayed. The separate test above uses 50%.</p></details>
+        </section>
+      </div>
+    </section>
+
+    <section id="medco-passau-cases" data-panel="explanations" aria-labelledby="medco-passau-cases-title" hidden>
+      <div class="intro">
+        <h1 id="medco-passau-cases-title">What information shaped the scores?</h1>
+        <p>Look at an individual score, then see which information the model relied on across the test set.</p>
+      </div>
+      <div class="case-board">
+        <section class="case-dashboard" aria-labelledby="medco-passau-one">
+          <div class="dash-card case-picker"><div class="field-header"><h2 id="medco-passau-one">One employee at a time</h2></div>
+          <div class="cases" role="group" aria-label="Choose an employee example">
+            <button type="button" data-case="959" aria-pressed="true">Likely to leave</button>
+            <button type="button" data-case="1804" aria-pressed="false">Likely to stay</button>
+            <button type="button" data-case="54" aria-pressed="false">Conflicting scores</button>
+          </div>
+          </div>
+          <div id="medco-v2-case" class="case-board" aria-live="polite"></div>
+        </section>
+        <figure class="dash-card global-summary" aria-labelledby="medco-passau-global">
+          <figcaption class="field-header"><h2 id="medco-passau-global">Overtime mattered most</h2><p class="small">How much the model’s score fell when we mixed up each type of information.</p></figcaption>
+          <dl class="ranks">
+            <div><dt><span>Overtime</span><strong class="num">14.5 points</strong></dt><dd class="track" aria-hidden="true"><i class="strong" style="--bar:96.43"></i></dd></div>
+            <div><dt><span>Marital status</span><strong class="num">1.5 points</strong></dt><dd class="track" aria-hidden="true"><i style="--bar:9.80"></i></dd></div>
+            <div><dt><span>Stock option level</span><strong class="num">1.4 points</strong></dt><dd class="track" aria-hidden="true"><i style="--bar:9.50"></i></dd></div>
+            <div><dt><span>Job satisfaction</span><strong class="num">1.0 point</strong></dt><dd class="track" aria-hidden="true"><i style="--bar:6.80"></i></dd></div>
+          </dl>
+          <details><summary>What the points mean</summary><p>The model scored 44.3 out of 100 at putting people who left near the top of its list. After swapping overtime values among the test employees, that score fell to 29.8 on average. This test is called permutation feature importance.</p></details>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="dashboard-footer">
+    <div class="shell">Group 2: Two Steps Ahead · AI-Based Business Information Systems · University of Passau</div>
+  </footer>
+</div>

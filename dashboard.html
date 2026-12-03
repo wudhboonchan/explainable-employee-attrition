@@ -287,9 +287,14 @@
           <details class="alert-details">
             <summary>See all 294 test results</summary>
             <table class="alert-table">
-              <caption class="muted small">What happened and whether the model raised an alert</caption>
-              <thead><tr><th scope="col">What happened</th><th scope="col">Alert raised</th><th scope="col">No alert</th></tr></thead>
-              <tbody><tr><th scope="row">Left</th><td>19</td><td>28</td></tr><tr><th scope="row">Stayed</th><td>23</td><td>224</td></tr></tbody>
+              <caption class="muted small">Random Forest · Decision threshold 50%</caption>
+              <thead>
+                <tr><th scope="col">Actual outcome</th><th scope="col">Predicted to stay</th><th scope="col">Predicted to leave</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Stayed</th><td>224</td><td>23</td></tr>
+                <tr><th scope="row">Left</th><td>28</td><td>19</td></tr>
+              </tbody>
             </table>
           </details>
           <details class="alert-details"><summary>What happens if we lower the threshold?</summary><p>In the training comparison, lowering it from 50% to 30% flagged 65 more people who left and wrongly flagged 199 more who stayed. The separate test above uses 50%.</p></details>

@@ -13,7 +13,7 @@ export default function renderDashboard({ parentElement }) {
       reading: "The model’s score is above 50%. The simpler explanation’s score is below 50%, so it cannot account for this alert on its own.",
     },
     "959": {
-      name: "Sarah Keller",
+      name: "Lukas Keller",
       outcome: "The model raised an alert. The employee left.",
       forest: "93.17", lime: "59.33",
       factors: [["Worked overtime", 0.1492], ["Monthly income 2,121 (2,948 or less)", 0.0573], ["Age 19 (30 or under)", 0.0519], ["Stock option level 0", 0.0487], ["1 year at the company (3 or less)", 0.0423], ["Sales department", 0.0359], ["Distance from home: 21 (unit unspecified)", 0.035], ["Single", 0.0335]],
